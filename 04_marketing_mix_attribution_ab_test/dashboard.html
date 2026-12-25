@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1.0'>
+<title>Project 04 | MMM &amp; A/B Test Dashboard</title><style>
+  :root { --navy:#0F2942; --teal:#0E8A7D; --coral:#D9534F; --amber:#E59A24; --bg:#F4F7FA; --card:#fff; --border:#E2E8F0; --muted:#64748B; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:#1E293B; line-height:1.5; }
+  header { background:linear-gradient(135deg,var(--navy),#163B5C); color:#fff; padding:30px 36px; }
+  .eyebrow { font-size:12px; letter-spacing:1.4px; text-transform:uppercase; color:#7DD3C8; font-weight:700; }
+  header h1 { font-size:26px; margin-top:6px; } header p { font-size:14px; color:#CBD5E1; margin-top:4px; max-width:860px; }
+  main { max-width:1240px; margin:24px auto; padding:0 24px 48px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-top:4px solid var(--navy); border-radius:10px; padding:16px 18px; }
+  .kpi.teal { border-top-color:var(--teal); } .kpi.coral { border-top-color:var(--coral); } .kpi.amber { border-top-color:var(--amber); }
+  .kpi .lbl { font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:600; }
+  .kpi .val { font-size:24px; font-weight:800; color:var(--navy); margin:4px 0 2px; }
+  .kpi .sub { font-size:12px; color:var(--muted); }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media(max-width:920px){ .grid-2{ grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:20px; box-shadow:0 2px 6px rgba(15,41,66,0.04); }
+  .card h2 { font-size:16px; color:var(--navy); margin-bottom:6px; }
+  .card .desc { font-size:12.5px; color:var(--muted); margin-bottom:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { background:#F1F5F9; color:var(--navy); padding:8px 10px; text-align:left; font-size:11.5px; text-transform:uppercase; border-bottom:2px solid var(--border); }
+  td { padding:8px 10px; border-bottom:1px solid var(--border); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .b-teal { background:#CCFBF1; color:#115E59; } .b-coral { background:#FEE2E2; color:#991B1B; }
+  img.chart { width:100%; border-radius:8px; border:1px solid var(--border); margin-top:8px; }
+  a.btn { display:inline-block; background:var(--teal); color:#fff; text-decoration:none; padding:8px 14px; border-radius:6px; font-size:13px; font-weight:600; margin-right:8px; margin-top:10px; }
+  a.btn.sec { background:#fff; color:var(--navy); border:1px solid var(--border); }
+  footer { text-align:center; font-size:12px; color:var(--muted); padding:16px; }
+</style></head><body>
+<header><div class='eyebrow'>MBA Analytics Portfolio · Project 04</div>
+<h1>Marketing Mix Modeling, Budget Optimization &amp; A/B Test Suite</h1>
+<p>Rigorous readout of 290,584 clean e-commerce A/B users paired with Adstock + Hill-saturation MMM optimization across TV, Radio, and Newspaper media spend.</p></header>
+<main>
+<section class='kpis'>
+  <div class='kpi'><div class='lbl'>Clean A/B Users</div><div class='val'>290,584</div><div class='sub'>SRM p = 0.9468 (Pass)</div></div>
+  <div class='kpi coral'><div class='lbl'>A/B Lift (pp)</div><div class='val'>-0.158</div><div class='sub'>p = 0.1899 → DO NOT SHIP</div></div>
+  <div class='kpi teal'><div class='lbl'>MMM Model R²</div><div class='val'>0.887</div><div class='sub'>VIF ≤ 1.15 (Clean)</div></div>
+  <div class='kpi teal'><div class='lbl'>Flat-Budget Lift</div><div class='val'>+7.61%</div><div class='sub'>Zero extra media spend</div></div>
+  <div class='kpi amber'><div class='lbl'>200-Period Contrib.</div><div class='val'>+$2.36M</div><div class='sub'>At $10 unit margin</div></div>
+</section>
+<div class='card'><h2>Constrained Media Reallocation (±35% Bounds, Flat Total Budget)</h2>
+<table><thead><tr><th>Channel</th><th class='num'>Current Spend</th><th class='num'>Optimal Spend</th><th class='num'>Shift</th><th class='num'>Marginal ROI</th></tr></thead><tbody><tr><td><strong>Tv</strong></td><td class='num'>$147.0K (73.2%)</td><td class='num'>$149.6K (74.5%)</td><td class='num'><span class='badge b-teal'>+1.7%</span></td><td class='num'>0.40x</td></tr><tr><td><strong>Radio</strong></td><td class='num'>$23.3K (11.6%)</td><td class='num'>$31.4K (15.6%)</td><td class='num'><span class='badge b-teal'>+35.0%</span></td><td class='num'>1.49x</td></tr><tr><td><strong>Newspaper</strong></td><td class='num'>$30.6K (15.2%)</td><td class='num'>$19.9K (9.9%)</td><td class='num'><span class='badge b-coral'>-35.0%</span></td><td class='num'>0.00x</td></tr></tbody></table></div>
+<div class='grid-2'>
+  <div class='card'><h2>A/B Test Readout &amp; 95% CI</h2><img class='chart' src='visuals/01_ab_test_readout.png' alt='AB Readout'></div>
+  <div class='card'><h2>MMM Budget Reallocation &amp; mROI</h2><img class='chart' src='visuals/04_mmm_budget_reallocation.png' alt='MMM'></div>
+</div>
+</main><footer>MBA Analytics Portfolio · Project 04 · <a href='../index.html'>← Back to Portfolio Index</a></footer></body></html>

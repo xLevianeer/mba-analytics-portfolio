@@ -1,0 +1,696 @@
+{
+  "audit": {
+    "orders_rows": 5009,
+    "product_skus": 1729,
+    "customers": 794,
+    "returns_orders": 296,
+    "dup_product_ids_removed": 0,
+    "dup_customer_ids_removed": 0,
+    "dup_return_ids_removed": 0,
+    "date_min": "2012-01-04",
+    "date_max": "2015-12-31"
+  },
+  "baseline_sql": {
+    "total_orders": 5009.0,
+    "total_order_lines": 5009.0,
+    "active_skus": 1729.0,
+    "active_customers": 793.0,
+    "total_sales": 1099861.11,
+    "total_profit": 132626.41,
+    "gross_margin_pct": 12.06,
+    "returned_orders": 296.0,
+    "order_return_rate_pct": 5.91,
+    "returned_sales_exposure": 59459.47
+  },
+  "discount_bands": [
+    {
+      "discount_band": "00_No_Discount",
+      "order_lines": 2403,
+      "units_sold": 9169,
+      "total_sales": 509330.09,
+      "total_profit": 147867.58,
+      "margin_pct": 29.03,
+      "pct_unprofitable_lines": 0.0,
+      "loss_dollars_on_red_lines": 0.0
+    },
+    {
+      "discount_band": "01_1-10%",
+      "order_lines": 47,
+      "units_sold": 195,
+      "total_sales": 29742.98,
+      "total_profit": 4507.42,
+      "margin_pct": 15.15,
+      "pct_unprofitable_lines": 4.26,
+      "loss_dollars_on_red_lines": -14.65
+    },
+    {
+      "discount_band": "02_11-20%",
+      "order_lines": 1857,
+      "units_sold": 6936,
+      "total_sales": 384168.44,
+      "total_profit": 46588.37,
+      "margin_pct": 12.13,
+      "pct_unprofitable_lines": 11.95,
+      "loss_dollars_on_red_lines": -7554.26
+    },
+    {
+      "discount_band": "03_21-30%",
+      "order_lines": 112,
+      "units_sold": 423,
+      "total_sales": 48958.02,
+      "total_profit": -5130.31,
+      "margin_pct": -10.48,
+      "pct_unprofitable_lines": 91.96,
+      "loss_dollars_on_red_lines": -5508.76
+    },
+    {
+      "discount_band": "04_31-40%",
+      "order_lines": 111,
+      "units_sold": 419,
+      "total_sales": 67079.31,
+      "total_profit": -9704.51,
+      "margin_pct": -14.47,
+      "pct_unprofitable_lines": 89.19,
+      "loss_dollars_on_red_lines": -11739.81
+    },
+    {
+      "discount_band": "05_Over_40%",
+      "order_lines": 479,
+      "units_sold": 1902,
+      "total_sales": 60582.28,
+      "total_profit": -51502.15,
+      "margin_pct": -85.01,
+      "pct_unprofitable_lines": 100.0,
+      "loss_dollars_on_red_lines": -51502.15
+    }
+  ],
+  "pvm_bridge": {
+    "base_year": 2014,
+    "curr_year": 2015,
+    "fy_base_profit": 41813.31,
+    "volume_effect": 12128.54,
+    "mix_effect": 1218.53,
+    "price_discount_effect": -4408.73,
+    "cost_effect": -6036.69,
+    "fy_curr_profit": 44714.95,
+    "reconcile_diff": -0.0,
+    "fy_base_sales": 312177.39,
+    "fy_curr_sales": 357808.81,
+    "fy_base_margin_pct": 13.39,
+    "fy_curr_margin_pct": 12.5
+  },
+  "discount_cap_sim": [
+    {
+      "discount_cap_pct": 10,
+      "lines_affected": 2559,
+      "pct_lines_affected": 51.09,
+      "projected_sales": 1120034.2,
+      "projected_profit": 282698.11,
+      "incremental_profit": 150071.71,
+      "projected_margin_pct": 25.24
+    },
+    {
+      "discount_cap_pct": 15,
+      "lines_affected": 2527,
+      "pct_lines_affected": 50.45,
+      "projected_sales": 1123038.83,
+      "projected_profit": 256132.64,
+      "incremental_profit": 123506.23,
+      "projected_margin_pct": 22.81
+    },
+    {
+      "discount_cap_pct": 20,
+      "lines_affected": 702,
+      "pct_lines_affected": 14.01,
+      "projected_sales": 1123175.29,
+      "projected_profit": 226552.54,
+      "incremental_profit": 93926.13,
+      "projected_margin_pct": 20.17
+    },
+    {
+      "discount_cap_pct": 25,
+      "lines_affected": 702,
+      "pct_lines_affected": 14.01,
+      "projected_sales": 1121628.19,
+      "projected_profit": 214315.57,
+      "incremental_profit": 81689.16,
+      "projected_margin_pct": 19.11
+    },
+    {
+      "discount_cap_pct": 30,
+      "lines_affected": 590,
+      "pct_lines_affected": 11.78,
+      "projected_sales": 1118813.95,
+      "projected_profit": 200600.58,
+      "incremental_profit": 67974.18,
+      "projected_margin_pct": 17.93
+    },
+    {
+      "discount_cap_pct": 40,
+      "lines_affected": 479,
+      "pct_lines_affected": 9.56,
+      "projected_sales": 1113796.69,
+      "projected_profit": 178072.86,
+      "incremental_profit": 45446.46,
+      "projected_margin_pct": 15.99
+    }
+  ],
+  "cap_20_highlight": {
+    "discount_cap_pct": 20.0,
+    "lines_affected": 702.0,
+    "pct_lines_affected": 14.01,
+    "projected_sales": 1123175.29,
+    "projected_profit": 226552.54,
+    "incremental_profit": 93926.13,
+    "projected_margin_pct": 20.17
+  },
+  "loss_making_subcategories": [
+    {
+      "category": "Furniture",
+      "sub_category": "Tables",
+      "sku_count": 55,
+      "units_sold": 647,
+      "total_sales": 104410.66,
+      "total_profit": -9400.91,
+      "margin_pct": -9.0,
+      "avg_discount_pct": 26.99,
+      "line_return_rate_pct": 8.33,
+      "worst_profit_rank": 1
+    },
+    {
+      "category": "Furniture",
+      "sub_category": "Bookcases",
+      "sku_count": 45,
+      "units_sold": 436,
+      "total_sales": 54546.5,
+      "total_profit": -2008.36,
+      "margin_pct": -3.68,
+      "avg_discount_pct": 20.27,
+      "line_return_rate_pct": 5.36,
+      "worst_profit_rank": 2
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Supplies",
+      "sku_count": 35,
+      "units_sold": 283,
+      "total_sales": 13027.94,
+      "total_profit": -754.1,
+      "margin_pct": -5.79,
+      "avg_discount_pct": 8.19,
+      "line_return_rate_pct": 6.02,
+      "worst_profit_rank": 3
+    }
+  ],
+  "subcategories": [
+    {
+      "category": "Furniture",
+      "sub_category": "Tables",
+      "sku_count": 55,
+      "units_sold": 647,
+      "total_sales": 104410.66,
+      "total_profit": -9400.91,
+      "margin_pct": -9.0,
+      "avg_discount_pct": 26.99,
+      "line_return_rate_pct": 8.33,
+      "worst_profit_rank": 1
+    },
+    {
+      "category": "Furniture",
+      "sub_category": "Bookcases",
+      "sku_count": 45,
+      "units_sold": 436,
+      "total_sales": 54546.5,
+      "total_profit": -2008.36,
+      "margin_pct": -3.68,
+      "avg_discount_pct": 20.27,
+      "line_return_rate_pct": 5.36,
+      "worst_profit_rank": 2
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Supplies",
+      "sku_count": 35,
+      "units_sold": 283,
+      "total_sales": 13027.94,
+      "total_profit": -754.1,
+      "margin_pct": -5.79,
+      "avg_discount_pct": 8.19,
+      "line_return_rate_pct": 6.02,
+      "worst_profit_rank": 3
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Fasteners",
+      "sku_count": 42,
+      "units_sold": 471,
+      "total_sales": 1606.66,
+      "total_profit": 496.93,
+      "margin_pct": 30.93,
+      "avg_discount_pct": 7.32,
+      "line_return_rate_pct": 8.04,
+      "worst_profit_rank": 4
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Labels",
+      "sku_count": 65,
+      "units_sold": 660,
+      "total_sales": 5133.85,
+      "total_profit": 2278.97,
+      "margin_pct": 44.39,
+      "avg_discount_pct": 7.98,
+      "line_return_rate_pct": 4.79,
+      "worst_profit_rank": 5
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Art",
+      "sku_count": 150,
+      "units_sold": 1644,
+      "total_sales": 14966.64,
+      "total_profit": 3612.16,
+      "margin_pct": 24.13,
+      "avg_discount_pct": 7.4,
+      "line_return_rate_pct": 5.25,
+      "worst_profit_rank": 6
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Envelopes",
+      "sku_count": 51,
+      "units_sold": 497,
+      "total_sales": 9254.82,
+      "total_profit": 3856.87,
+      "margin_pct": 41.67,
+      "avg_discount_pct": 8.77,
+      "line_return_rate_pct": 2.74,
+      "worst_profit_rank": 7
+    },
+    {
+      "category": "Furniture",
+      "sub_category": "Furnishings",
+      "sku_count": 173,
+      "units_sold": 1914,
+      "total_sales": 47842.95,
+      "total_profit": 6612.6,
+      "margin_pct": 13.82,
+      "avg_discount_pct": 12.85,
+      "line_return_rate_pct": 5.7,
+      "worst_profit_rank": 8
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Appliances",
+      "sku_count": 92,
+      "units_sold": 922,
+      "total_sales": 52911.18,
+      "total_profit": 6925.07,
+      "margin_pct": 13.09,
+      "avg_discount_pct": 17.57,
+      "line_return_rate_pct": 6.69,
+      "worst_profit_rank": 9
+    },
+    {
+      "category": "Technology",
+      "sub_category": "Machines",
+      "sku_count": 39,
+      "units_sold": 170,
+      "total_sales": 75844.42,
+      "total_profit": 7606.82,
+      "margin_pct": 10.03,
+      "avg_discount_pct": 29.35,
+      "line_return_rate_pct": 8.7,
+      "worst_profit_rank": 10
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Binders",
+      "sku_count": 206,
+      "units_sold": 2977,
+      "total_sales": 103534.39,
+      "total_profit": 10027.44,
+      "margin_pct": 9.69,
+      "avg_discount_pct": 38.19,
+      "line_return_rate_pct": 5.71,
+      "worst_profit_rank": 11
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Storage",
+      "sku_count": 125,
+      "units_sold": 1558,
+      "total_sales": 107383.04,
+      "total_profit": 12060.17,
+      "margin_pct": 11.23,
+      "avg_discount_pct": 7.26,
+      "line_return_rate_pct": 4.84,
+      "worst_profit_rank": 12
+    },
+    {
+      "category": "Furniture",
+      "sub_category": "Chairs",
+      "sku_count": 82,
+      "units_sold": 1216,
+      "total_sales": 166703.65,
+      "total_profit": 12476.52,
+      "margin_pct": 7.48,
+      "avg_discount_pct": 17.16,
+      "line_return_rate_pct": 7.67,
+      "worst_profit_rank": 13
+    },
+    {
+      "category": "Office Supplies",
+      "sub_category": "Paper",
+      "sku_count": 255,
+      "units_sold": 2554,
+      "total_sales": 37897.93,
+      "total_profit": 16285.49,
+      "margin_pct": 42.97,
+      "avg_discount_pct": 7.78,
+      "line_return_rate_pct": 6.86,
+      "worst_profit_rank": 14
+    },
+    {
+      "category": "Technology",
+      "sub_category": "Accessories",
+      "sku_count": 132,
+      "units_sold": 1396,
+      "total_sales": 72235.69,
+      "total_profit": 19209.27,
+      "margin_pct": 26.59,
+      "avg_discount_pct": 7.31,
+      "line_return_rate_pct": 4.67,
+      "worst_profit_rank": 15
+    },
+    {
+      "category": "Technology",
+      "sub_category": "Phones",
+      "sku_count": 171,
+      "units_sold": 1580,
+      "total_sales": 162431.75,
+      "total_profit": 20938.78,
+      "margin_pct": 12.89,
+      "avg_discount_pct": 15.75,
+      "line_return_rate_pct": 6.21,
+      "worst_profit_rank": 16
+    },
+    {
+      "category": "Technology",
+      "sub_category": "Copiers",
+      "sku_count": 11,
+      "units_sold": 119,
+      "total_sales": 70129.03,
+      "total_profit": 22402.7,
+      "margin_pct": 31.94,
+      "avg_discount_pct": 17.71,
+      "line_return_rate_pct": 2.86,
+      "worst_profit_rank": 17
+    }
+  ],
+  "regional_scorecard": [
+    {
+      "region": "West",
+      "regional_manager": "Anna Andreadi",
+      "orders": 1594,
+      "customers": 255,
+      "total_sales": 359748.61,
+      "total_profit": 46377.47,
+      "margin_pct": 12.89,
+      "avg_discount_pct": 15.56,
+      "return_rate_pct": 7.21,
+      "avg_ship_days": 3.97
+    },
+    {
+      "region": "East",
+      "regional_manager": "Chuck Magee",
+      "orders": 1392,
+      "customers": 220,
+      "total_sales": 291604.61,
+      "total_profit": 39243.86,
+      "margin_pct": 13.46,
+      "avg_discount_pct": 15.24,
+      "return_rate_pct": 5.24,
+      "avg_ship_days": 3.9
+    },
+    {
+      "region": "Central",
+      "regional_manager": "Kelly Williams",
+      "orders": 1196,
+      "customers": 184,
+      "total_sales": 257289.48,
+      "total_profit": 32263.75,
+      "margin_pct": 12.54,
+      "avg_discount_pct": 16.36,
+      "return_rate_pct": 5.35,
+      "avg_ship_days": 3.98
+    },
+    {
+      "region": "South",
+      "regional_manager": "Cassandra Brandow",
+      "orders": 827,
+      "customers": 134,
+      "total_sales": 191218.41,
+      "total_profit": 14741.33,
+      "margin_pct": 7.71,
+      "avg_discount_pct": 15.8,
+      "return_rate_pct": 5.32,
+      "avg_ship_days": 4.0
+    }
+  ],
+  "abc_xyz_matrix": [
+    {
+      "abc": "A",
+      "xyz": "Y",
+      "skus": 75,
+      "sales": 215292.529,
+      "profit": 21678.827099999995,
+      "units": 1678
+    },
+    {
+      "abc": "A",
+      "xyz": "Z",
+      "skus": 300,
+      "sales": 664512.1017,
+      "profit": 72815.15659999997,
+      "units": 3768
+    },
+    {
+      "abc": "B",
+      "xyz": "Y",
+      "skus": 73,
+      "sales": 26979.239,
+      "profit": 5331.587199999999,
+      "units": 1659
+    },
+    {
+      "abc": "B",
+      "xyz": "Z",
+      "skus": 366,
+      "sales": 137916.6226,
+      "profit": 20909.400999999998,
+      "units": 3690
+    },
+    {
+      "abc": "C",
+      "xyz": "Y",
+      "skus": 90,
+      "sales": 7167.95,
+      "profit": 1759.0287999999998,
+      "units": 1732
+    },
+    {
+      "abc": "C",
+      "xyz": "Z",
+      "skus": 825,
+      "sales": 47992.6704,
+      "profit": 10132.4054,
+      "units": 6517
+    }
+  ],
+  "forecast_comparison": [
+    {
+      "model": "Ridge Regression (Lags+Fourier)",
+      "wape_pct": 12.3,
+      "bias_pct": -6.24,
+      "mae_units": 66.0,
+      "implied_annual_error_cost": 2389.18
+    },
+    {
+      "model": "Seasonal ETS (Trend\u00d7Season)",
+      "wape_pct": 14.21,
+      "bias_pct": 14.2,
+      "mae_units": 76.2,
+      "implied_annual_error_cost": 8599.37
+    },
+    {
+      "model": "Seasonal Naive",
+      "wape_pct": 22.48,
+      "bias_pct": 22.48,
+      "mae_units": 120.7,
+      "implied_annual_error_cost": 13613.64
+    }
+  ],
+  "forecast_series": [
+    {
+      "month": "2015-01",
+      "actual": 289.0,
+      "seasonal_naive": 182.0,
+      "seasonal_ets": 173.4,
+      "ridge_ml": 314.4
+    },
+    {
+      "month": "2015-02",
+      "actual": 178.0,
+      "seasonal_naive": 160.0,
+      "seasonal_ets": 168.1,
+      "ridge_ml": 281.9
+    },
+    {
+      "month": "2015-03",
+      "actual": 415.0,
+      "seasonal_naive": 300.0,
+      "seasonal_ets": 345.4,
+      "ridge_ml": 428.5
+    },
+    {
+      "month": "2015-04",
+      "actual": 420.0,
+      "seasonal_naive": 339.0,
+      "seasonal_ets": 349.6,
+      "ridge_ml": 487.3
+    },
+    {
+      "month": "2015-05",
+      "actual": 514.0,
+      "seasonal_naive": 415.0,
+      "seasonal_ets": 417.4,
+      "ridge_ml": 565.9
+    },
+    {
+      "month": "2015-06",
+      "actual": 487.0,
+      "seasonal_naive": 366.0,
+      "seasonal_ets": 377.6,
+      "ridge_ml": 521.4
+    },
+    {
+      "month": "2015-07",
+      "actual": 405.0,
+      "seasonal_naive": 358.0,
+      "seasonal_ets": 355.6,
+      "ridge_ml": 514.5
+    },
+    {
+      "month": "2015-08",
+      "actual": 413.0,
+      "seasonal_naive": 355.0,
+      "seasonal_ets": 396.7,
+      "ridge_ml": 511.3
+    },
+    {
+      "month": "2015-09",
+      "actual": 847.0,
+      "seasonal_naive": 674.0,
+      "seasonal_ets": 754.8,
+      "ridge_ml": 832.1
+    },
+    {
+      "month": "2015-10",
+      "actual": 568.0,
+      "seasonal_naive": 412.0,
+      "seasonal_ets": 459.6,
+      "ridge_ml": 593.1
+    },
+    {
+      "month": "2015-11",
+      "actual": 1044.0,
+      "seasonal_naive": 694.0,
+      "seasonal_ets": 867.2,
+      "ridge_ml": 863.9
+    },
+    {
+      "month": "2015-12",
+      "actual": 860.0,
+      "seasonal_naive": 737.0,
+      "seasonal_ets": 860.2,
+      "ridge_ml": 927.6
+    }
+  ],
+  "safety_stock_frontier": [
+    {
+      "service_level_pct": 85.0,
+      "z_score": 1.036,
+      "eoq_units": 227.8,
+      "safety_stock_units": 100.4,
+      "reorder_point_units": 170.2,
+      "safety_stock_capital": 5098.18,
+      "annual_ss_holding_cost": 1121.6,
+      "expected_stockout_cost": 9082.03,
+      "total_risk_adjusted_cost": 10203.63
+    },
+    {
+      "service_level_pct": 90.0,
+      "z_score": 1.282,
+      "eoq_units": 227.8,
+      "safety_stock_units": 124.1,
+      "reorder_point_units": 193.9,
+      "safety_stock_capital": 6303.91,
+      "annual_ss_holding_cost": 1386.86,
+      "expected_stockout_cost": 6054.68,
+      "total_risk_adjusted_cost": 7441.54
+    },
+    {
+      "service_level_pct": 95.0,
+      "z_score": 1.645,
+      "eoq_units": 227.8,
+      "safety_stock_units": 159.3,
+      "reorder_point_units": 229.1,
+      "safety_stock_capital": 8090.98,
+      "annual_ss_holding_cost": 1780.02,
+      "expected_stockout_cost": 3027.34,
+      "total_risk_adjusted_cost": 4807.36
+    },
+    {
+      "service_level_pct": 97.5,
+      "z_score": 1.96,
+      "eoq_units": 227.8,
+      "safety_stock_units": 189.8,
+      "reorder_point_units": 259.6,
+      "safety_stock_capital": 9641.0,
+      "annual_ss_holding_cost": 2121.02,
+      "expected_stockout_cost": 1513.67,
+      "total_risk_adjusted_cost": 3634.69
+    },
+    {
+      "service_level_pct": 99.0,
+      "z_score": 2.326,
+      "eoq_units": 227.8,
+      "safety_stock_units": 225.3,
+      "reorder_point_units": 295.1,
+      "safety_stock_capital": 11443.23,
+      "annual_ss_holding_cost": 2517.51,
+      "expected_stockout_cost": 605.47,
+      "total_risk_adjusted_cost": 3122.98
+    }
+  ],
+  "optimal_service_level": {
+    "service_level_pct": 99.0,
+    "z_score": 2.326,
+    "eoq_units": 227.8,
+    "safety_stock_units": 225.3,
+    "reorder_point_units": 295.1,
+    "safety_stock_capital": 11443.23,
+    "annual_ss_holding_cost": 2517.51,
+    "expected_stockout_cost": 605.47,
+    "total_risk_adjusted_cost": 3122.98
+  },
+  "inventory_meta": {
+    "lead_time_mean_days": 3.96,
+    "lead_time_std_days": 1.74,
+    "fy2015_annual_units": 6440.0,
+    "avg_unit_cost": 50.79,
+    "avg_unit_margin": 6.96,
+    "eoq_units": 227.8
+  }
+}

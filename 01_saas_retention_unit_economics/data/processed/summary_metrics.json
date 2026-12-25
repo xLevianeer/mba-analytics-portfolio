@@ -1,0 +1,886 @@
+{
+  "audit": {
+    "raw_rows": 7043,
+    "blank_total_charges": 11
+  },
+  "baseline_sql": {
+    "total_accounts": 7043.0,
+    "zero_tenure_accounts": 11.0,
+    "blank_total_charges": 11.0,
+    "logo_churn_rate_pct": 26.54,
+    "total_historical_mrr_exposure": 456116.6,
+    "churned_mrr": 139130.85,
+    "revenue_churn_pct": 30.5
+  },
+  "mtm_share_of_churned_mrr_pct": 86.86,
+  "top_leakage_segment": {
+    "Contract": "Month-to-month",
+    "PaymentMethod": "Electronic check",
+    "accounts": 1850,
+    "churned_accounts": 994,
+    "churn_rate_pct": 53.73,
+    "avg_arpu": 74.99,
+    "avg_tenure_months": 18.0,
+    "churned_mrr": 77315.6,
+    "share_of_total_churned_mrr_pct": 55.57,
+    "mrr_loss_rank": 1
+  },
+  "m1_6_tenure_hazard": {
+    "tenure_band": "01_M1-M6",
+    "accounts": 1470,
+    "churned_accounts": 784,
+    "churn_rate_pct": 53.33,
+    "mrr_at_risk_total": 80612.35,
+    "churned_mrr": 49896.1,
+    "annualized_arr_lost": 598753.2
+  },
+  "avg_monthly_nrr_last12_pct": 97.85,
+  "avg_monthly_grr_last12_pct": 97.83,
+  "active_accounts": 5174,
+  "active_mrr": 316985.75,
+  "active_arr": 3803829.0,
+  "active_avg_arpu": 61.27,
+  "model_comparison": [
+    {
+      "model": "Gradient Boosting",
+      "cv_roc_auc": 0.8451,
+      "test_roc_auc": 0.8471,
+      "test_pr_auc": 0.6557,
+      "ks_stat": 0.5548,
+      "brier_score": 0.1351
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_roc_auc": 0.8444,
+      "test_roc_auc": 0.8465,
+      "test_pr_auc": 0.6377,
+      "ks_stat": 0.5381,
+      "brier_score": 0.1363
+    },
+    {
+      "model": "Random Forest",
+      "cv_roc_auc": 0.8458,
+      "test_roc_auc": 0.8452,
+      "test_pr_auc": 0.6511,
+      "ks_stat": 0.5527,
+      "brier_score": 0.1361
+    }
+  ],
+  "top_5_drivers": [
+    {
+      "feature": "Contract",
+      "importance_mean": 0.08162963471664642,
+      "importance_std": 0.006953777721617197
+    },
+    {
+      "feature": "tenure",
+      "importance_mean": 0.048609295413852116,
+      "importance_std": 0.004184454666492882
+    },
+    {
+      "feature": "InternetService",
+      "importance_mean": 0.01026418257217461,
+      "importance_std": 0.0022965253288293862
+    },
+    {
+      "feature": "TotalCharges_clean",
+      "importance_mean": 0.009969005358283448,
+      "importance_std": 0.002484687067004961
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance_mean": 0.008205388732049443,
+      "importance_std": 0.0024023186488636864
+    }
+  ],
+  "ml_summary": {
+    "best_model": "Gradient Boosting",
+    "test_size": 1761,
+    "optimal_threshold": 0.42,
+    "optimal_targeted_pct": 25.78,
+    "optimal_net_gain_test": 33673.57,
+    "optimal_net_gain_full_portfolio": 134675.14,
+    "optimal_roi_pct": 92.4,
+    "naive_050_net_gain_full": 121600.49,
+    "naive_050_targeted_pct": 19.99,
+    "blanket_offer_net_gain_full": -181646.84,
+    "active_accounts_flagged": 616,
+    "active_flagged_expected_gp_at_risk": 246775.38,
+    "lift_vs_naive_dollars": 13074.65
+  },
+  "top_segments": [
+    {
+      "Contract": "Month-to-month",
+      "PaymentMethod": "Electronic check",
+      "accounts": 1850,
+      "churned_accounts": 994,
+      "churn_rate_pct": 53.73,
+      "avg_arpu": 74.99,
+      "avg_tenure_months": 18.0,
+      "churned_mrr": 77315.6,
+      "share_of_total_churned_mrr_pct": 55.57,
+      "mrr_loss_rank": 1
+    },
+    {
+      "Contract": "Month-to-month",
+      "PaymentMethod": "Bank transfer (automatic)",
+      "accounts": 589,
+      "churned_accounts": 201,
+      "churn_rate_pct": 34.13,
+      "avg_arpu": 69.09,
+      "avg_tenure_months": 24.9,
+      "churned_mrr": 15151.95,
+      "share_of_total_churned_mrr_pct": 10.89,
+      "mrr_loss_rank": 2
+    },
+    {
+      "Contract": "Month-to-month",
+      "PaymentMethod": "Mailed check",
+      "accounts": 893,
+      "churned_accounts": 282,
+      "churn_rate_pct": 31.58,
+      "avg_arpu": 46.05,
+      "avg_tenure_months": 10.0,
+      "churned_mrr": 15044.4,
+      "share_of_total_churned_mrr_pct": 10.81,
+      "mrr_loss_rank": 3
+    },
+    {
+      "Contract": "Month-to-month",
+      "PaymentMethod": "Credit card (automatic)",
+      "accounts": 543,
+      "churned_accounts": 178,
+      "churn_rate_pct": 32.78,
+      "avg_arpu": 67.68,
+      "avg_tenure_months": 24.0,
+      "churned_mrr": 13335.15,
+      "share_of_total_churned_mrr_pct": 9.58,
+      "mrr_loss_rank": 4
+    },
+    {
+      "Contract": "One year",
+      "PaymentMethod": "Electronic check",
+      "accounts": 347,
+      "churned_accounts": 64,
+      "churn_rate_pct": 18.44,
+      "avg_arpu": 79.1,
+      "avg_tenure_months": 46.2,
+      "churned_mrr": 5826.8,
+      "share_of_total_churned_mrr_pct": 4.19,
+      "mrr_loss_rank": 5
+    },
+    {
+      "Contract": "One year",
+      "PaymentMethod": "Credit card (automatic)",
+      "accounts": 398,
+      "churned_accounts": 41,
+      "churn_rate_pct": 10.3,
+      "avg_arpu": 67.97,
+      "avg_tenure_months": 45.5,
+      "churned_mrr": 3544.65,
+      "share_of_total_churned_mrr_pct": 2.55,
+      "mrr_loss_rank": 6
+    },
+    {
+      "Contract": "One year",
+      "PaymentMethod": "Bank transfer (automatic)",
+      "accounts": 391,
+      "churned_accounts": 38,
+      "churn_rate_pct": 9.72,
+      "avg_arpu": 67.48,
+      "avg_tenure_months": 46.0,
+      "churned_mrr": 3127.15,
+      "share_of_total_churned_mrr_pct": 2.25,
+      "mrr_loss_rank": 7
+    },
+    {
+      "Contract": "Two year",
+      "PaymentMethod": "Bank transfer (automatic)",
+      "accounts": 564,
+      "churned_accounts": 19,
+      "churn_rate_pct": 3.37,
+      "avg_arpu": 65.01,
+      "avg_tenure_months": 61.6,
+      "churned_mrr": 1812.8,
+      "share_of_total_churned_mrr_pct": 1.3,
+      "mrr_loss_rank": 8
+    }
+  ],
+  "tenure_hazard": [
+    {
+      "tenure_band": "00_New_M0",
+      "accounts": 11,
+      "churned_accounts": 0,
+      "churn_rate_pct": 0.0,
+      "mrr_at_risk_total": 455.6,
+      "churned_mrr": 0.0,
+      "annualized_arr_lost": 0.0
+    },
+    {
+      "tenure_band": "01_M1-M6",
+      "accounts": 1470,
+      "churned_accounts": 784,
+      "churn_rate_pct": 53.33,
+      "mrr_at_risk_total": 80612.35,
+      "churned_mrr": 49896.1,
+      "annualized_arr_lost": 598753.2
+    },
+    {
+      "tenure_band": "02_M7-M12",
+      "accounts": 705,
+      "churned_accounts": 253,
+      "churn_rate_pct": 35.89,
+      "mrr_at_risk_total": 41561.8,
+      "churned_mrr": 19058.15,
+      "annualized_arr_lost": 228697.8
+    },
+    {
+      "tenure_band": "03_M13-M24",
+      "accounts": 1024,
+      "churned_accounts": 294,
+      "churn_rate_pct": 28.71,
+      "mrr_at_risk_total": 62829.85,
+      "churned_mrr": 23081.65,
+      "annualized_arr_lost": 276979.8
+    },
+    {
+      "tenure_band": "04_M25-M48",
+      "accounts": 1594,
+      "churned_accounts": 325,
+      "churn_rate_pct": 20.39,
+      "mrr_at_risk_total": 105093.3,
+      "churned_mrr": 27462.5,
+      "annualized_arr_lost": 329550.0
+    },
+    {
+      "tenure_band": "05_M49-M72",
+      "accounts": 2239,
+      "churned_accounts": 213,
+      "churn_rate_pct": 9.51,
+      "mrr_at_risk_total": 165563.7,
+      "churned_mrr": 19632.45,
+      "annualized_arr_lost": 235589.4
+    }
+  ],
+  "mrr_waterfall_last12": [
+    {
+      "period_month": "2025-01",
+      "month_index": 12,
+      "starting_mrr": 319820.7,
+      "new_mrr": 7809.32,
+      "expansion_mrr": 89.35,
+      "contraction_mrr": -97.43,
+      "churned_mrr": -8005.62,
+      "ending_mrr": 319616.32,
+      "monthly_nrr_pct": 97.49,
+      "monthly_grr_pct": 97.47
+    },
+    {
+      "period_month": "2025-02",
+      "month_index": 13,
+      "starting_mrr": 319616.32,
+      "new_mrr": 5905.75,
+      "expansion_mrr": 90.83,
+      "contraction_mrr": -99.18,
+      "churned_mrr": -7299.51,
+      "ending_mrr": 318214.21,
+      "monthly_nrr_pct": 97.71,
+      "monthly_grr_pct": 97.69
+    },
+    {
+      "period_month": "2025-03",
+      "month_index": 14,
+      "starting_mrr": 318214.21,
+      "new_mrr": 5743.43,
+      "expansion_mrr": 93.99,
+      "contraction_mrr": -95.21,
+      "churned_mrr": -6437.49,
+      "ending_mrr": 317518.93,
+      "monthly_nrr_pct": 97.98,
+      "monthly_grr_pct": 97.95
+    },
+    {
+      "period_month": "2025-04",
+      "month_index": 15,
+      "starting_mrr": 317518.93,
+      "new_mrr": 6938.81,
+      "expansion_mrr": 99.03,
+      "contraction_mrr": -98.05,
+      "churned_mrr": -6110.25,
+      "ending_mrr": 318348.47,
+      "monthly_nrr_pct": 98.08,
+      "monthly_grr_pct": 98.04
+    },
+    {
+      "period_month": "2025-05",
+      "month_index": 16,
+      "starting_mrr": 318348.47,
+      "new_mrr": 6284.28,
+      "expansion_mrr": 96.4,
+      "contraction_mrr": -99.01,
+      "churned_mrr": -6672.99,
+      "ending_mrr": 317957.15,
+      "monthly_nrr_pct": 97.9,
+      "monthly_grr_pct": 97.87
+    },
+    {
+      "period_month": "2025-06",
+      "month_index": 17,
+      "starting_mrr": 317957.15,
+      "new_mrr": 6806.7,
+      "expansion_mrr": 106.05,
+      "contraction_mrr": -94.78,
+      "churned_mrr": -5915.8,
+      "ending_mrr": 318859.32,
+      "monthly_nrr_pct": 98.14,
+      "monthly_grr_pct": 98.11
+    },
+    {
+      "period_month": "2025-07",
+      "month_index": 18,
+      "starting_mrr": 318859.32,
+      "new_mrr": 5838.92,
+      "expansion_mrr": 109.57,
+      "contraction_mrr": -94.78,
+      "churned_mrr": -7146.09,
+      "ending_mrr": 317566.94,
+      "monthly_nrr_pct": 97.76,
+      "monthly_grr_pct": 97.73
+    },
+    {
+      "period_month": "2025-08",
+      "month_index": 19,
+      "starting_mrr": 317566.94,
+      "new_mrr": 4801.25,
+      "expansion_mrr": 106.86,
+      "contraction_mrr": -93.93,
+      "churned_mrr": -8041.1,
+      "ending_mrr": 314340.02,
+      "monthly_nrr_pct": 97.47,
+      "monthly_grr_pct": 97.44
+    },
+    {
+      "period_month": "2025-09",
+      "month_index": 20,
+      "starting_mrr": 314340.02,
+      "new_mrr": 6060.05,
+      "expansion_mrr": 90.38,
+      "contraction_mrr": -79.02,
+      "churned_mrr": -6646.45,
+      "ending_mrr": 313764.98,
+      "monthly_nrr_pct": 97.89,
+      "monthly_grr_pct": 97.86
+    },
+    {
+      "period_month": "2025-10",
+      "month_index": 21,
+      "starting_mrr": 313764.98,
+      "new_mrr": 6921.95,
+      "expansion_mrr": 72.83,
+      "contraction_mrr": -63.36,
+      "churned_mrr": -5682.6,
+      "ending_mrr": 315013.8,
+      "monthly_nrr_pct": 98.19,
+      "monthly_grr_pct": 98.17
+    },
+    {
+      "period_month": "2025-11",
+      "month_index": 22,
+      "starting_mrr": 315013.8,
+      "new_mrr": 6495.2,
+      "expansion_mrr": 56.61,
+      "contraction_mrr": -44.26,
+      "churned_mrr": -6627.34,
+      "ending_mrr": 314894.01,
+      "monthly_nrr_pct": 97.9,
+      "monthly_grr_pct": 97.88
+    },
+    {
+      "period_month": "2025-12",
+      "month_index": 23,
+      "starting_mrr": 314894.01,
+      "new_mrr": 9288.4,
+      "expansion_mrr": 33.51,
+      "contraction_mrr": -31.25,
+      "churned_mrr": -7196.08,
+      "ending_mrr": 316988.59,
+      "monthly_nrr_pct": 97.72,
+      "monthly_grr_pct": 97.7
+    }
+  ],
+  "profit_curve_sampled": [
+    {
+      "threshold": 0.05,
+      "targeted_accounts": 1318,
+      "targeted_pct": 74.84,
+      "true_positives": 457,
+      "false_positives": 861,
+      "expected_net_gain_test": -12299.36,
+      "expected_net_gain_annualized_full": -49190.46,
+      "retention_spend_test": 118615.48,
+      "roi_pct": -10.4
+    },
+    {
+      "threshold": 0.07,
+      "targeted_accounts": 1208,
+      "targeted_pct": 68.6,
+      "true_positives": 453,
+      "false_positives": 755,
+      "expected_net_gain_test": -2442.54,
+      "expected_net_gain_annualized_full": -9768.78,
+      "retention_spend_test": 107937.93,
+      "roi_pct": -2.3
+    },
+    {
+      "threshold": 0.09,
+      "targeted_accounts": 1117,
+      "targeted_pct": 63.43,
+      "true_positives": 442,
+      "false_positives": 675,
+      "expected_net_gain_test": 4041.95,
+      "expected_net_gain_annualized_full": 16165.52,
+      "retention_spend_test": 99379.16,
+      "roi_pct": 4.1
+    },
+    {
+      "threshold": 0.11,
+      "targeted_accounts": 1046,
+      "targeted_pct": 59.4,
+      "true_positives": 438,
+      "false_positives": 608,
+      "expected_net_gain_test": 10061.22,
+      "expected_net_gain_annualized_full": 40239.18,
+      "retention_spend_test": 92950.87,
+      "roi_pct": 10.8
+    },
+    {
+      "threshold": 0.13,
+      "targeted_accounts": 982,
+      "targeted_pct": 55.76,
+      "true_positives": 428,
+      "false_positives": 554,
+      "expected_net_gain_test": 14428.4,
+      "expected_net_gain_annualized_full": 57705.41,
+      "retention_spend_test": 86787.4,
+      "roi_pct": 16.6
+    },
+    {
+      "threshold": 0.15,
+      "targeted_accounts": 920,
+      "targeted_pct": 52.24,
+      "true_positives": 414,
+      "false_positives": 506,
+      "expected_net_gain_test": 17360.7,
+      "expected_net_gain_annualized_full": 69432.93,
+      "retention_spend_test": 81171.46,
+      "roi_pct": 21.4
+    },
+    {
+      "threshold": 0.17,
+      "targeted_accounts": 867,
+      "targeted_pct": 49.23,
+      "true_positives": 405,
+      "false_positives": 462,
+      "expected_net_gain_test": 20239.2,
+      "expected_net_gain_annualized_full": 80945.32,
+      "retention_spend_test": 75910.29,
+      "roi_pct": 26.7
+    },
+    {
+      "threshold": 0.19,
+      "targeted_accounts": 830,
+      "targeted_pct": 47.13,
+      "true_positives": 399,
+      "false_positives": 431,
+      "expected_net_gain_test": 22776.05,
+      "expected_net_gain_annualized_full": 91091.27,
+      "retention_spend_test": 72109.51,
+      "roi_pct": 31.6
+    },
+    {
+      "threshold": 0.21,
+      "targeted_accounts": 798,
+      "targeted_pct": 45.32,
+      "true_positives": 393,
+      "false_positives": 405,
+      "expected_net_gain_test": 24548.81,
+      "expected_net_gain_annualized_full": 98181.3,
+      "retention_spend_test": 68609.76,
+      "roi_pct": 35.8
+    },
+    {
+      "threshold": 0.23,
+      "targeted_accounts": 765,
+      "targeted_pct": 43.44,
+      "true_positives": 388,
+      "false_positives": 377,
+      "expected_net_gain_test": 26756.62,
+      "expected_net_gain_annualized_full": 107011.29,
+      "retention_spend_test": 65265.59,
+      "roi_pct": 41.0
+    },
+    {
+      "threshold": 0.25,
+      "targeted_accounts": 733,
+      "targeted_pct": 41.62,
+      "true_positives": 380,
+      "false_positives": 353,
+      "expected_net_gain_test": 28459.78,
+      "expected_net_gain_annualized_full": 113822.97,
+      "retention_spend_test": 62250.14,
+      "roi_pct": 45.7
+    },
+    {
+      "threshold": 0.27,
+      "targeted_accounts": 704,
+      "targeted_pct": 39.98,
+      "true_positives": 376,
+      "false_positives": 328,
+      "expected_net_gain_test": 30710.01,
+      "expected_net_gain_annualized_full": 122822.62,
+      "retention_spend_test": 58938.36,
+      "roi_pct": 52.1
+    },
+    {
+      "threshold": 0.29,
+      "targeted_accounts": 665,
+      "targeted_pct": 37.76,
+      "true_positives": 359,
+      "false_positives": 306,
+      "expected_net_gain_test": 30333.69,
+      "expected_net_gain_annualized_full": 121317.52,
+      "retention_spend_test": 55696.12,
+      "roi_pct": 54.5
+    },
+    {
+      "threshold": 0.31,
+      "targeted_accounts": 628,
+      "targeted_pct": 35.66,
+      "true_positives": 347,
+      "false_positives": 281,
+      "expected_net_gain_test": 30973.99,
+      "expected_net_gain_annualized_full": 123878.38,
+      "retention_spend_test": 52189.94,
+      "roi_pct": 59.3
+    },
+    {
+      "threshold": 0.33,
+      "targeted_accounts": 599,
+      "targeted_pct": 34.01,
+      "true_positives": 336,
+      "false_positives": 263,
+      "expected_net_gain_test": 31043.74,
+      "expected_net_gain_annualized_full": 124157.33,
+      "retention_spend_test": 49575.63,
+      "roi_pct": 62.6
+    },
+    {
+      "threshold": 0.35,
+      "targeted_accounts": 572,
+      "targeted_pct": 32.48,
+      "true_positives": 326,
+      "false_positives": 246,
+      "expected_net_gain_test": 30818.95,
+      "expected_net_gain_annualized_full": 123258.28,
+      "retention_spend_test": 47317.91,
+      "roi_pct": 65.1
+    },
+    {
+      "threshold": 0.37,
+      "targeted_accounts": 535,
+      "targeted_pct": 30.38,
+      "true_positives": 313,
+      "false_positives": 222,
+      "expected_net_gain_test": 31467.73,
+      "expected_net_gain_annualized_full": 125853.04,
+      "retention_spend_test": 43877.28,
+      "roi_pct": 71.7
+    },
+    {
+      "threshold": 0.39,
+      "targeted_accounts": 499,
+      "targeted_pct": 28.34,
+      "true_positives": 303,
+      "false_positives": 196,
+      "expected_net_gain_test": 32911.45,
+      "expected_net_gain_annualized_full": 131627.12,
+      "retention_spend_test": 40317.38,
+      "roi_pct": 81.6
+    },
+    {
+      "threshold": 0.41,
+      "targeted_accounts": 468,
+      "targeted_pct": 26.58,
+      "true_positives": 291,
+      "false_positives": 177,
+      "expected_net_gain_test": 33153.0,
+      "expected_net_gain_annualized_full": 132593.18,
+      "retention_spend_test": 37660.73,
+      "roi_pct": 88.0
+    },
+    {
+      "threshold": 0.43,
+      "targeted_accounts": 432,
+      "targeted_pct": 24.53,
+      "true_positives": 270,
+      "false_positives": 162,
+      "expected_net_gain_test": 31113.65,
+      "expected_net_gain_annualized_full": 124436.92,
+      "retention_spend_test": 34806.56,
+      "roi_pct": 89.4
+    },
+    {
+      "threshold": 0.45,
+      "targeted_accounts": 403,
+      "targeted_pct": 22.88,
+      "true_positives": 254,
+      "false_positives": 149,
+      "expected_net_gain_test": 29695.0,
+      "expected_net_gain_annualized_full": 118763.13,
+      "retention_spend_test": 32437.49,
+      "roi_pct": 91.5
+    },
+    {
+      "threshold": 0.47,
+      "targeted_accounts": 379,
+      "targeted_pct": 21.52,
+      "true_positives": 245,
+      "false_positives": 134,
+      "expected_net_gain_test": 30110.22,
+      "expected_net_gain_annualized_full": 120423.79,
+      "retention_spend_test": 30103.29,
+      "roi_pct": 100.0
+    },
+    {
+      "threshold": 0.49,
+      "targeted_accounts": 362,
+      "targeted_pct": 20.56,
+      "true_positives": 240,
+      "false_positives": 122,
+      "expected_net_gain_test": 30577.07,
+      "expected_net_gain_annualized_full": 122290.93,
+      "retention_spend_test": 28614.42,
+      "roi_pct": 106.9
+    },
+    {
+      "threshold": 0.51,
+      "targeted_accounts": 327,
+      "targeted_pct": 18.57,
+      "true_positives": 222,
+      "false_positives": 105,
+      "expected_net_gain_test": 29004.9,
+      "expected_net_gain_annualized_full": 116003.15,
+      "retention_spend_test": 25350.39,
+      "roi_pct": 114.4
+    },
+    {
+      "threshold": 0.53,
+      "targeted_accounts": 304,
+      "targeted_pct": 17.26,
+      "true_positives": 207,
+      "false_positives": 97,
+      "expected_net_gain_test": 27307.47,
+      "expected_net_gain_annualized_full": 109214.39,
+      "retention_spend_test": 23775.92,
+      "roi_pct": 114.9
+    },
+    {
+      "threshold": 0.55,
+      "targeted_accounts": 287,
+      "targeted_pct": 16.3,
+      "true_positives": 200,
+      "false_positives": 87,
+      "expected_net_gain_test": 27208.4,
+      "expected_net_gain_annualized_full": 108818.16,
+      "retention_spend_test": 22458.91,
+      "roi_pct": 121.1
+    },
+    {
+      "threshold": 0.57,
+      "targeted_accounts": 257,
+      "targeted_pct": 14.59,
+      "true_positives": 185,
+      "false_positives": 72,
+      "expected_net_gain_test": 25886.32,
+      "expected_net_gain_annualized_full": 103530.6,
+      "retention_spend_test": 19642.67,
+      "roi_pct": 131.8
+    },
+    {
+      "threshold": 0.59,
+      "targeted_accounts": 236,
+      "targeted_pct": 13.4,
+      "true_positives": 174,
+      "false_positives": 62,
+      "expected_net_gain_test": 25286.94,
+      "expected_net_gain_annualized_full": 101133.39,
+      "retention_spend_test": 17762.85,
+      "roi_pct": 142.4
+    },
+    {
+      "threshold": 0.61,
+      "targeted_accounts": 213,
+      "targeted_pct": 12.1,
+      "true_positives": 157,
+      "false_positives": 56,
+      "expected_net_gain_test": 23151.46,
+      "expected_net_gain_annualized_full": 92592.68,
+      "retention_spend_test": 16164.32,
+      "roi_pct": 143.2
+    },
+    {
+      "threshold": 0.63,
+      "targeted_accounts": 199,
+      "targeted_pct": 11.3,
+      "true_positives": 146,
+      "false_positives": 53,
+      "expected_net_gain_test": 21377.57,
+      "expected_net_gain_annualized_full": 85498.13,
+      "retention_spend_test": 15132.35,
+      "roi_pct": 141.3
+    },
+    {
+      "threshold": 0.65,
+      "targeted_accounts": 178,
+      "targeted_pct": 10.11,
+      "true_positives": 131,
+      "false_positives": 47,
+      "expected_net_gain_test": 19465.83,
+      "expected_net_gain_annualized_full": 77852.26,
+      "retention_spend_test": 13569.17,
+      "roi_pct": 143.5
+    },
+    {
+      "threshold": 0.67,
+      "targeted_accounts": 166,
+      "targeted_pct": 9.43,
+      "true_positives": 124,
+      "false_positives": 42,
+      "expected_net_gain_test": 18791.82,
+      "expected_net_gain_annualized_full": 75156.59,
+      "retention_spend_test": 12648.96,
+      "roi_pct": 148.6
+    },
+    {
+      "threshold": 0.69,
+      "targeted_accounts": 154,
+      "targeted_pct": 8.75,
+      "true_positives": 118,
+      "false_positives": 36,
+      "expected_net_gain_test": 18240.22,
+      "expected_net_gain_annualized_full": 72950.53,
+      "retention_spend_test": 11584.77,
+      "roi_pct": 157.5
+    },
+    {
+      "threshold": 0.71,
+      "targeted_accounts": 135,
+      "targeted_pct": 7.67,
+      "true_positives": 106,
+      "false_positives": 29,
+      "expected_net_gain_test": 17175.81,
+      "expected_net_gain_annualized_full": 68693.5,
+      "retention_spend_test": 9990.1,
+      "roi_pct": 171.9
+    },
+    {
+      "threshold": 0.73,
+      "targeted_accounts": 117,
+      "targeted_pct": 6.64,
+      "true_positives": 93,
+      "false_positives": 24,
+      "expected_net_gain_test": 15205.86,
+      "expected_net_gain_annualized_full": 60814.82,
+      "retention_spend_test": 8600.73,
+      "roi_pct": 176.8
+    },
+    {
+      "threshold": 0.75,
+      "targeted_accounts": 99,
+      "targeted_pct": 5.62,
+      "true_positives": 79,
+      "false_positives": 20,
+      "expected_net_gain_test": 13076.43,
+      "expected_net_gain_annualized_full": 52298.28,
+      "retention_spend_test": 7283.13,
+      "roi_pct": 179.5
+    },
+    {
+      "threshold": 0.77,
+      "targeted_accounts": 84,
+      "targeted_pct": 4.77,
+      "true_positives": 68,
+      "false_positives": 16,
+      "expected_net_gain_test": 11533.18,
+      "expected_net_gain_annualized_full": 46126.17,
+      "retention_spend_test": 6114.07,
+      "roi_pct": 188.6
+    },
+    {
+      "threshold": 0.79,
+      "targeted_accounts": 77,
+      "targeted_pct": 4.37,
+      "true_positives": 63,
+      "false_positives": 14,
+      "expected_net_gain_test": 10753.82,
+      "expected_net_gain_annualized_full": 43009.16,
+      "retention_spend_test": 5568.69,
+      "roi_pct": 193.1
+    },
+    {
+      "threshold": 0.81,
+      "targeted_accounts": 73,
+      "targeted_pct": 4.15,
+      "true_positives": 60,
+      "false_positives": 13,
+      "expected_net_gain_test": 10306.51,
+      "expected_net_gain_annualized_full": 41220.2,
+      "retention_spend_test": 5241.26,
+      "roi_pct": 196.6
+    },
+    {
+      "threshold": 0.83,
+      "targeted_accounts": 46,
+      "targeted_pct": 2.61,
+      "true_positives": 37,
+      "false_positives": 9,
+      "expected_net_gain_test": 6531.42,
+      "expected_net_gain_annualized_full": 26121.99,
+      "retention_spend_test": 3422.42,
+      "roi_pct": 190.8
+    },
+    {
+      "threshold": 0.85,
+      "targeted_accounts": 28,
+      "targeted_pct": 1.59,
+      "true_positives": 24,
+      "false_positives": 4,
+      "expected_net_gain_test": 4740.45,
+      "expected_net_gain_annualized_full": 18959.09,
+      "retention_spend_test": 2032.68,
+      "roi_pct": 233.2
+    },
+    {
+      "threshold": 0.87,
+      "targeted_accounts": 17,
+      "targeted_pct": 0.97,
+      "true_positives": 15,
+      "false_positives": 2,
+      "expected_net_gain_test": 3058.13,
+      "expected_net_gain_annualized_full": 12230.79,
+      "retention_spend_test": 1187.6,
+      "roi_pct": 257.5
+    },
+    {
+      "threshold": 0.89,
+      "targeted_accounts": 9,
+      "targeted_pct": 0.51,
+      "true_positives": 9,
+      "false_positives": 0,
+      "expected_net_gain_test": 1926.38,
+      "expected_net_gain_annualized_full": 7704.41,
+      "retention_spend_test": 555.98,
+      "roi_pct": 346.5
+    }
+  ]
+}

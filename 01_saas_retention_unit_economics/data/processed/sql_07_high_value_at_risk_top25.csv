@@ -1,0 +1,26 @@
+customerID,Contract,PaymentMethod,InternetService,tenure,MonthlyCharges,arpu_quartile,rule_based_risk_tier
+7569-NMZYQ,Two year,Bank transfer (automatic),Fiber optic,72,118.75,1,Low_Risk_Committed
+8984-HPEMB,Two year,Electronic check,Fiber optic,71,118.65,1,Low_Risk_Committed
+5989-AXPUC,Two year,Mailed check,Fiber optic,68,118.6,1,Low_Risk_Committed
+5734-EJKXG,One year,Electronic check,Fiber optic,61,118.6,1,Low_Risk_Committed
+9924-JPRMC,Two year,Electronic check,Fiber optic,72,118.2,1,Low_Risk_Committed
+3810-DVDQQ,Two year,Bank transfer (automatic),Fiber optic,72,117.6,1,Low_Risk_Committed
+9739-JLPQJ,Two year,Credit card (automatic),Fiber optic,72,117.5,1,Low_Risk_Committed
+6904-JLBGY,Two year,Credit card (automatic),Fiber optic,72,117.35,1,Low_Risk_Committed
+4282-MSACW,One year,Credit card (automatic),Fiber optic,68,117.2,1,Low_Risk_Committed
+6650-BWFRT,Two year,Credit card (automatic),Fiber optic,72,117.15,1,Low_Risk_Committed
+9788-HNGUT,Two year,Credit card (automatic),Fiber optic,72,116.95,1,Low_Risk_Committed
+1488-PBLJN,Two year,Bank transfer (automatic),Fiber optic,72,116.85,1,Low_Risk_Committed
+0017-IUDMW,Two year,Credit card (automatic),Fiber optic,72,116.8,1,Low_Risk_Committed
+8628-MFKAX,Two year,Credit card (automatic),Fiber optic,72,116.75,1,Low_Risk_Committed
+3680-CTHUH,One year,Credit card (automatic),Fiber optic,60,116.6,1,Low_Risk_Committed
+3258-ZKPAI,Two year,Bank transfer (automatic),Fiber optic,72,116.6,1,Low_Risk_Committed
+3795-CAWEX,Two year,Credit card (automatic),Fiber optic,70,116.55,1,Low_Risk_Committed
+8016-NCFVO,Month-to-month,Electronic check,Fiber optic,55,116.5,1,High_Risk_Echeck_MTM
+3963-RYFNS,Two year,Bank transfer (automatic),Fiber optic,72,116.45,1,Low_Risk_Committed
+0675-NCDYU,Two year,Credit card (automatic),Fiber optic,72,116.4,1,Low_Risk_Committed
+0186-CAERR,One year,Bank transfer (automatic),Fiber optic,71,116.3,1,Low_Risk_Committed
+4374-YMUSQ,One year,Credit card (automatic),Fiber optic,34,116.25,1,Low_Risk_Committed
+8879-XUAHX,Two year,Electronic check,Fiber optic,71,116.25,1,Low_Risk_Committed
+4868-AADLV,One year,Electronic check,Fiber optic,66,116.25,1,Low_Risk_Committed
+9695-IDRZR,Two year,Credit card (automatic),Fiber optic,34,116.15,1,Low_Risk_Committed

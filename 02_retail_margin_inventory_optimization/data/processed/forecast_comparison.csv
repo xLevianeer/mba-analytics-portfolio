@@ -1,0 +1,4 @@
+model,wape_pct,bias_pct,mae_units,implied_annual_error_cost
+Ridge Regression (Lags+Fourier),12.3,-6.24,66.0,2389.18
+Seasonal ETS (Trend×Season),14.21,14.2,76.2,8599.37
+Seasonal Naive,22.48,22.48,120.7,13613.64

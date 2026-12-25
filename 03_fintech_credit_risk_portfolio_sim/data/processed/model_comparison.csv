@@ -1,0 +1,4 @@
+model,cv_roc_auc,test_roc_auc,gini,ks_stat,pr_auc,brier_score
+Gradient Boosting,0.9411,0.9306,0.8613,0.7191,0.8799,0.0594
+Random Forest,0.9277,0.9154,0.8309,0.699,0.8619,0.0655
+Logistic Regression (Scorecard),0.8726,0.8584,0.7169,0.5872,0.7114,0.1053

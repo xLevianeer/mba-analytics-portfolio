@@ -1,0 +1,586 @@
+{
+  "audit": {
+    "raw_rows": 32581,
+    "clean_rows": 32574,
+    "age_outliers_removed": 5,
+    "emp_outliers_removed": 2,
+    "missing_int_rate_raw": 3116,
+    "missing_emp_len_raw": 895
+  },
+  "baseline_sql": {
+    "total_loans": 32574.0,
+    "total_exposure_dollars": 312320100.0,
+    "avg_loan_size": 9588.02,
+    "avg_interest_rate_pct": 11.01,
+    "portfolio_default_rate_pct": 21.82,
+    "dollar_weighted_default_pct": 24.68,
+    "missing_int_rate_rows": 0.0,
+    "missing_emp_len_rows": 895.0
+  },
+  "grade_risk_return": [
+    {
+      "loan_grade": "A",
+      "loans": 10776,
+      "total_exposure": 92007750.0,
+      "exposure_share_pct": 29.46,
+      "avg_apr_pct": 7.34,
+      "default_rate_pct": 9.96,
+      "est_net_spread_pct": -5.36,
+      "est_expected_loss_dollars": 6631641.25
+    },
+    {
+      "loan_grade": "B",
+      "loans": 10448,
+      "total_exposure": 104416400.0,
+      "exposure_share_pct": 33.43,
+      "avg_apr_pct": 10.99,
+      "default_rate_pct": 16.28,
+      "est_net_spread_pct": -6.88,
+      "est_expected_loss_dollars": 12428276.25
+    },
+    {
+      "loan_grade": "C",
+      "loans": 6456,
+      "total_exposure": 59493325.0,
+      "exposure_share_pct": 19.05,
+      "avg_apr_pct": 13.47,
+      "default_rate_pct": 20.74,
+      "est_net_spread_pct": -8.31,
+      "est_expected_loss_dollars": 8826740.0
+    },
+    {
+      "loan_grade": "D",
+      "loans": 3625,
+      "total_exposure": 39304350.0,
+      "exposure_share_pct": 12.58,
+      "avg_apr_pct": 15.36,
+      "default_rate_pct": 59.03,
+      "est_net_spread_pct": -37.58,
+      "est_expected_loss_dollars": 14797315.0
+    },
+    {
+      "loan_grade": "E",
+      "loans": 964,
+      "total_exposure": 12450875.0,
+      "exposure_share_pct": 3.99,
+      "avg_apr_pct": 16.99,
+      "default_rate_pct": 64.42,
+      "est_net_spread_pct": -41.33,
+      "est_expected_loss_dollars": 5087501.25
+    },
+    {
+      "loan_grade": "F",
+      "loans": 241,
+      "total_exposure": 3546875.0,
+      "exposure_share_pct": 1.14,
+      "avg_apr_pct": 18.6,
+      "default_rate_pct": 70.54,
+      "est_net_spread_pct": -45.87,
+      "est_expected_loss_dollars": 1622968.75
+    },
+    {
+      "loan_grade": "G",
+      "loans": 64,
+      "total_exposure": 1100525.0,
+      "exposure_share_pct": 0.35,
+      "avg_apr_pct": 20.24,
+      "default_rate_pct": 98.44,
+      "est_net_spread_pct": -69.17,
+      "est_expected_loss_dollars": 714301.25
+    }
+  ],
+  "dti_bands": [
+    {
+      "dti_band": "01_<10%",
+      "loans": 8948,
+      "avg_loan": 4969.07,
+      "avg_apr_pct": 10.54,
+      "default_rate_pct": 11.54,
+      "dollar_default_pct": 10.15
+    },
+    {
+      "dti_band": "02_10-19%",
+      "loans": 12527,
+      "avg_loan": 9181.93,
+      "avg_apr_pct": 10.89,
+      "default_rate_pct": 14.74,
+      "dollar_default_pct": 12.88
+    },
+    {
+      "dti_band": "03_20-29%",
+      "loans": 6815,
+      "avg_loan": 12646.01,
+      "avg_apr_pct": 11.46,
+      "default_rate_pct": 20.9,
+      "dollar_default_pct": 18.78
+    },
+    {
+      "dti_band": "04_30-39%",
+      "loans": 2950,
+      "avg_loan": 14850.83,
+      "avg_apr_pct": 11.67,
+      "default_rate_pct": 61.76,
+      "dollar_default_pct": 58.14
+    },
+    {
+      "dti_band": "05_40%+",
+      "loans": 1334,
+      "avg_loan": 17123.2,
+      "avg_apr_pct": 11.58,
+      "default_rate_pct": 73.61,
+      "dollar_default_pct": 70.51
+    }
+  ],
+  "prior_default": [
+    {
+      "prior_default_flag": "N",
+      "loans": 26830,
+      "avg_apr_pct": 10.27,
+      "default_rate_pct": 18.4,
+      "avg_income": 65939.83,
+      "total_exposure": 254196400.0
+    },
+    {
+      "prior_default_flag": "Y",
+      "loans": 5744,
+      "avg_apr_pct": 14.51,
+      "default_rate_pct": 37.8,
+      "avg_income": 65591.93,
+      "total_exposure": 58123700.0
+    }
+  ],
+  "model_comparison": [
+    {
+      "model": "Gradient Boosting",
+      "cv_roc_auc": 0.9411,
+      "test_roc_auc": 0.9306,
+      "gini": 0.8613,
+      "ks_stat": 0.7191,
+      "pr_auc": 0.8799,
+      "brier_score": 0.0594
+    },
+    {
+      "model": "Random Forest",
+      "cv_roc_auc": 0.9277,
+      "test_roc_auc": 0.9154,
+      "gini": 0.8309,
+      "ks_stat": 0.699,
+      "pr_auc": 0.8619,
+      "brier_score": 0.0655
+    },
+    {
+      "model": "Logistic Regression (Scorecard)",
+      "cv_roc_auc": 0.8726,
+      "test_roc_auc": 0.8584,
+      "gini": 0.7169,
+      "ks_stat": 0.5872,
+      "pr_auc": 0.7114,
+      "brier_score": 0.1053
+    }
+  ],
+  "policy_summary": {
+    "best_model": "Gradient Boosting",
+    "test_auc": 0.9306,
+    "test_gini": 0.8613,
+    "test_ks": 0.7191,
+    "optimal_pd_cutoff": 0.07,
+    "optimal_approval_rate_pct": 49.53,
+    "optimal_default_rate_pct": 2.8,
+    "optimal_profit_m": 3.009,
+    "optimal_exposure_m": 154.25,
+    "optimal_raroc_pct": 1.95,
+    "approve_all_profit_m": -14.485,
+    "approve_all_default_pct": 13.08,
+    "profit_improvement_m": 17.494,
+    "monte_carlo": {
+      "Base Case (1.0x PD)": {
+        "mean_profit_m": 2.52,
+        "p5_var95_profit_m": 1.27,
+        "p1_tail_profit_m": 0.59,
+        "prob_loss_pct": 0.19
+      },
+      "Mild Recession (1.5x PD)": {
+        "mean_profit_m": -0.05,
+        "p5_var95_profit_m": -3.35,
+        "p1_tail_profit_m": -5.57,
+        "prob_loss_pct": 45.71
+      },
+      "Severe Recession (2.25x PD)": {
+        "mean_profit_m": -4.16,
+        "p5_var95_profit_m": -11.73,
+        "p1_tail_profit_m": -15.94,
+        "prob_loss_pct": 88.19
+      }
+    }
+  },
+  "profit_curve_sampled": [
+    {
+      "pd_cutoff": 0.05,
+      "approval_rate_pct": 39.08,
+      "approved_default_rate_pct": 2.23,
+      "portfolio_exposure_full_m": 120.73,
+      "realized_profit_full_m": 2.439,
+      "raroc_return_on_exp_pct": 2.02
+    },
+    {
+      "pd_cutoff": 0.07,
+      "approval_rate_pct": 49.53,
+      "approved_default_rate_pct": 2.8,
+      "portfolio_exposure_full_m": 154.25,
+      "realized_profit_full_m": 3.009,
+      "raroc_return_on_exp_pct": 1.95
+    },
+    {
+      "pd_cutoff": 0.09,
+      "approval_rate_pct": 58.42,
+      "approved_default_rate_pct": 3.68,
+      "portfolio_exposure_full_m": 179.93,
+      "realized_profit_full_m": 2.795,
+      "raroc_return_on_exp_pct": 1.55
+    },
+    {
+      "pd_cutoff": 0.11,
+      "approval_rate_pct": 64.51,
+      "approved_default_rate_pct": 4.45,
+      "portfolio_exposure_full_m": 196.19,
+      "realized_profit_full_m": 2.201,
+      "raroc_return_on_exp_pct": 1.12
+    },
+    {
+      "pd_cutoff": 0.13,
+      "approval_rate_pct": 69.09,
+      "approved_default_rate_pct": 4.98,
+      "portfolio_exposure_full_m": 207.89,
+      "realized_profit_full_m": 1.856,
+      "raroc_return_on_exp_pct": 0.89
+    },
+    {
+      "pd_cutoff": 0.15,
+      "approval_rate_pct": 71.86,
+      "approved_default_rate_pct": 5.28,
+      "portfolio_exposure_full_m": 215.16,
+      "realized_profit_full_m": 1.627,
+      "raroc_return_on_exp_pct": 0.76
+    },
+    {
+      "pd_cutoff": 0.17,
+      "approval_rate_pct": 74.32,
+      "approved_default_rate_pct": 5.65,
+      "portfolio_exposure_full_m": 221.95,
+      "realized_profit_full_m": 1.377,
+      "raroc_return_on_exp_pct": 0.62
+    },
+    {
+      "pd_cutoff": 0.19,
+      "approval_rate_pct": 76.49,
+      "approved_default_rate_pct": 6.0,
+      "portfolio_exposure_full_m": 228.33,
+      "realized_profit_full_m": 1.084,
+      "raroc_return_on_exp_pct": 0.47
+    },
+    {
+      "pd_cutoff": 0.21,
+      "approval_rate_pct": 77.86,
+      "approved_default_rate_pct": 6.15,
+      "portfolio_exposure_full_m": 232.82,
+      "realized_profit_full_m": 0.913,
+      "raroc_return_on_exp_pct": 0.39
+    },
+    {
+      "pd_cutoff": 0.23,
+      "approval_rate_pct": 78.71,
+      "approved_default_rate_pct": 6.4,
+      "portfolio_exposure_full_m": 235.59,
+      "realized_profit_full_m": 0.504,
+      "raroc_return_on_exp_pct": 0.21
+    },
+    {
+      "pd_cutoff": 0.25,
+      "approval_rate_pct": 79.54,
+      "approved_default_rate_pct": 6.56,
+      "portfolio_exposure_full_m": 238.28,
+      "realized_profit_full_m": 0.207,
+      "raroc_return_on_exp_pct": 0.09
+    },
+    {
+      "pd_cutoff": 0.27,
+      "approval_rate_pct": 80.11,
+      "approved_default_rate_pct": 6.59,
+      "portfolio_exposure_full_m": 239.85,
+      "realized_profit_full_m": 0.243,
+      "raroc_return_on_exp_pct": 0.1
+    },
+    {
+      "pd_cutoff": 0.29,
+      "approval_rate_pct": 80.71,
+      "approved_default_rate_pct": 6.66,
+      "portfolio_exposure_full_m": 241.85,
+      "realized_profit_full_m": 0.273,
+      "raroc_return_on_exp_pct": 0.11
+    },
+    {
+      "pd_cutoff": 0.31,
+      "approval_rate_pct": 81.1,
+      "approved_default_rate_pct": 6.71,
+      "portfolio_exposure_full_m": 243.25,
+      "realized_profit_full_m": 0.284,
+      "raroc_return_on_exp_pct": 0.12
+    },
+    {
+      "pd_cutoff": 0.33,
+      "approval_rate_pct": 81.62,
+      "approved_default_rate_pct": 6.83,
+      "portfolio_exposure_full_m": 244.93,
+      "realized_profit_full_m": 0.142,
+      "raroc_return_on_exp_pct": 0.06
+    },
+    {
+      "pd_cutoff": 0.35,
+      "approval_rate_pct": 82.07,
+      "approved_default_rate_pct": 6.9,
+      "portfolio_exposure_full_m": 246.34,
+      "realized_profit_full_m": 0.055,
+      "raroc_return_on_exp_pct": 0.02
+    },
+    {
+      "pd_cutoff": 0.37,
+      "approval_rate_pct": 82.45,
+      "approved_default_rate_pct": 7.03,
+      "portfolio_exposure_full_m": 247.58,
+      "realized_profit_full_m": -0.105,
+      "raroc_return_on_exp_pct": -0.04
+    },
+    {
+      "pd_cutoff": 0.39,
+      "approval_rate_pct": 82.71,
+      "approved_default_rate_pct": 7.1,
+      "portfolio_exposure_full_m": 248.19,
+      "realized_profit_full_m": -0.176,
+      "raroc_return_on_exp_pct": -0.07
+    },
+    {
+      "pd_cutoff": 0.41,
+      "approval_rate_pct": 83.02,
+      "approved_default_rate_pct": 7.2,
+      "portfolio_exposure_full_m": 248.97,
+      "realized_profit_full_m": -0.316,
+      "raroc_return_on_exp_pct": -0.13
+    },
+    {
+      "pd_cutoff": 0.43,
+      "approval_rate_pct": 83.17,
+      "approved_default_rate_pct": 7.25,
+      "portfolio_exposure_full_m": 249.39,
+      "realized_profit_full_m": -0.437,
+      "raroc_return_on_exp_pct": -0.18
+    },
+    {
+      "pd_cutoff": 0.45,
+      "approval_rate_pct": 83.42,
+      "approved_default_rate_pct": 7.34,
+      "portfolio_exposure_full_m": 250.07,
+      "realized_profit_full_m": -0.574,
+      "raroc_return_on_exp_pct": -0.23
+    },
+    {
+      "pd_cutoff": 0.47,
+      "approval_rate_pct": 83.6,
+      "approved_default_rate_pct": 7.4,
+      "portfolio_exposure_full_m": 250.61,
+      "realized_profit_full_m": -0.65,
+      "raroc_return_on_exp_pct": -0.26
+    },
+    {
+      "pd_cutoff": 0.49,
+      "approval_rate_pct": 83.8,
+      "approved_default_rate_pct": 7.5,
+      "portfolio_exposure_full_m": 251.46,
+      "realized_profit_full_m": -0.911,
+      "raroc_return_on_exp_pct": -0.36
+    },
+    {
+      "pd_cutoff": 0.51,
+      "approval_rate_pct": 83.96,
+      "approved_default_rate_pct": 7.56,
+      "portfolio_exposure_full_m": 252.14,
+      "realized_profit_full_m": -1.005,
+      "raroc_return_on_exp_pct": -0.4
+    },
+    {
+      "pd_cutoff": 0.53,
+      "approval_rate_pct": 84.11,
+      "approved_default_rate_pct": 7.62,
+      "portfolio_exposure_full_m": 252.59,
+      "realized_profit_full_m": -1.112,
+      "raroc_return_on_exp_pct": -0.44
+    },
+    {
+      "pd_cutoff": 0.55,
+      "approval_rate_pct": 84.18,
+      "approved_default_rate_pct": 7.63,
+      "portfolio_exposure_full_m": 252.76,
+      "realized_profit_full_m": -1.119,
+      "raroc_return_on_exp_pct": -0.44
+    },
+    {
+      "pd_cutoff": 0.57,
+      "approval_rate_pct": 84.27,
+      "approved_default_rate_pct": 7.65,
+      "portfolio_exposure_full_m": 253.05,
+      "realized_profit_full_m": -1.151,
+      "raroc_return_on_exp_pct": -0.45
+    },
+    {
+      "pd_cutoff": 0.59,
+      "approval_rate_pct": 84.38,
+      "approved_default_rate_pct": 7.74,
+      "portfolio_exposure_full_m": 253.3,
+      "realized_profit_full_m": -1.285,
+      "raroc_return_on_exp_pct": -0.51
+    },
+    {
+      "pd_cutoff": 0.61,
+      "approval_rate_pct": 84.48,
+      "approved_default_rate_pct": 7.79,
+      "portfolio_exposure_full_m": 253.59,
+      "realized_profit_full_m": -1.349,
+      "raroc_return_on_exp_pct": -0.53
+    },
+    {
+      "pd_cutoff": 0.63,
+      "approval_rate_pct": 84.6,
+      "approved_default_rate_pct": 7.87,
+      "portfolio_exposure_full_m": 253.87,
+      "realized_profit_full_m": -1.466,
+      "raroc_return_on_exp_pct": -0.58
+    },
+    {
+      "pd_cutoff": 0.65,
+      "approval_rate_pct": 84.72,
+      "approved_default_rate_pct": 7.96,
+      "portfolio_exposure_full_m": 254.26,
+      "realized_profit_full_m": -1.699,
+      "raroc_return_on_exp_pct": -0.67
+    },
+    {
+      "pd_cutoff": 0.67,
+      "approval_rate_pct": 84.85,
+      "approved_default_rate_pct": 8.09,
+      "portfolio_exposure_full_m": 254.66,
+      "realized_profit_full_m": -1.982,
+      "raroc_return_on_exp_pct": -0.78
+    },
+    {
+      "pd_cutoff": 0.69,
+      "approval_rate_pct": 85.04,
+      "approved_default_rate_pct": 8.27,
+      "portfolio_exposure_full_m": 255.2,
+      "realized_profit_full_m": -2.304,
+      "raroc_return_on_exp_pct": -0.9
+    },
+    {
+      "pd_cutoff": 0.71,
+      "approval_rate_pct": 85.25,
+      "approved_default_rate_pct": 8.47,
+      "portfolio_exposure_full_m": 256.1,
+      "realized_profit_full_m": -2.904,
+      "raroc_return_on_exp_pct": -1.13
+    },
+    {
+      "pd_cutoff": 0.73,
+      "approval_rate_pct": 85.42,
+      "approved_default_rate_pct": 8.65,
+      "portfolio_exposure_full_m": 256.68,
+      "realized_profit_full_m": -3.314,
+      "raroc_return_on_exp_pct": -1.29
+    },
+    {
+      "pd_cutoff": 0.75,
+      "approval_rate_pct": 85.61,
+      "approved_default_rate_pct": 8.84,
+      "portfolio_exposure_full_m": 257.51,
+      "realized_profit_full_m": -3.863,
+      "raroc_return_on_exp_pct": -1.5
+    },
+    {
+      "pd_cutoff": 0.77,
+      "approval_rate_pct": 85.95,
+      "approved_default_rate_pct": 9.17,
+      "portfolio_exposure_full_m": 258.79,
+      "realized_profit_full_m": -4.739,
+      "raroc_return_on_exp_pct": -1.83
+    },
+    {
+      "pd_cutoff": 0.79,
+      "approval_rate_pct": 86.19,
+      "approved_default_rate_pct": 9.37,
+      "portfolio_exposure_full_m": 259.32,
+      "realized_profit_full_m": -5.045,
+      "raroc_return_on_exp_pct": -1.95
+    },
+    {
+      "pd_cutoff": 0.81,
+      "approval_rate_pct": 86.46,
+      "approved_default_rate_pct": 9.63,
+      "portfolio_exposure_full_m": 260.24,
+      "realized_profit_full_m": -5.658,
+      "raroc_return_on_exp_pct": -2.17
+    },
+    {
+      "pd_cutoff": 0.83,
+      "approval_rate_pct": 86.87,
+      "approved_default_rate_pct": 10.04,
+      "portfolio_exposure_full_m": 261.43,
+      "realized_profit_full_m": -6.475,
+      "raroc_return_on_exp_pct": -2.48
+    },
+    {
+      "pd_cutoff": 0.85,
+      "approval_rate_pct": 87.24,
+      "approved_default_rate_pct": 10.4,
+      "portfolio_exposure_full_m": 263.23,
+      "realized_profit_full_m": -7.713,
+      "raroc_return_on_exp_pct": -2.93
+    },
+    {
+      "pd_cutoff": 0.87,
+      "approval_rate_pct": 87.71,
+      "approved_default_rate_pct": 10.88,
+      "portfolio_exposure_full_m": 264.94,
+      "realized_profit_full_m": -8.917,
+      "raroc_return_on_exp_pct": -3.37
+    },
+    {
+      "pd_cutoff": 0.89,
+      "approval_rate_pct": 88.16,
+      "approved_default_rate_pct": 11.32,
+      "portfolio_exposure_full_m": 266.55,
+      "realized_profit_full_m": -10.015,
+      "raroc_return_on_exp_pct": -3.76
+    },
+    {
+      "pd_cutoff": 0.91,
+      "approval_rate_pct": 88.64,
+      "approved_default_rate_pct": 11.8,
+      "portfolio_exposure_full_m": 268.3,
+      "realized_profit_full_m": -11.248,
+      "raroc_return_on_exp_pct": -4.19
+    },
+    {
+      "pd_cutoff": 0.93,
+      "approval_rate_pct": 89.08,
+      "approved_default_rate_pct": 12.24,
+      "portfolio_exposure_full_m": 269.94,
+      "realized_profit_full_m": -12.4,
+      "raroc_return_on_exp_pct": -4.59
+    },
+    {
+      "pd_cutoff": 0.95,
+      "approval_rate_pct": 89.94,
+      "approved_default_rate_pct": 13.08,
+      "portfolio_exposure_full_m": 272.89,
+      "realized_profit_full_m": -14.485,
+      "raroc_return_on_exp_pct": -5.31
+    }
+  ]
+}

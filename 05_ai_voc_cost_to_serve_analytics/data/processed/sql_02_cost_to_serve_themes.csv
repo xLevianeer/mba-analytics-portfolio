@@ -1,0 +1,11 @@
+issue_theme,complaint_volume,volume_share_pct,unit_handling_cost_usd,avg_comp_voucher_usd,churn_risk_mult,est_direct_cost_usd,est_total_dollars_at_risk,rank_by_volume,rank_by_dollars_at_risk
+Customer Service Issue,2910,31.71,34.0,45.0,1.15,144772.5,295365.0,1,1
+Late Flight,1665,18.14,26.0,95.0,0.9,98651.25,166083.75,2,2
+Cancelled Flight,847,9.23,38.0,210.0,1.35,94440.5,145895.75,4,3
+Lost Luggage,724,7.89,55.0,165.0,1.45,81631.0,128872.0,5,4
+Flight Attendant Complaints,481,5.24,42.0,60.0,1.1,30303.0,54112.5,8,5
+Bad Flight,580,6.32,22.0,55.0,0.75,23925.0,43500.0,6,6
+Flight Booking Problems,529,5.76,29.0,40.0,0.8,22747.0,41791.0,7,7
+Can't Tell,1190,12.97,15.0,10.0,0.3,22015.0,38080.0,3,8
+Damaged Luggage,74,0.81,48.0,140.0,1.05,7178.0,10674.5,10,9
+longlines,178,1.94,18.0,25.0,0.55,4761.5,9167.0,9,10

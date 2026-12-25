@@ -1,0 +1,7 @@
+mde_pp,required_n_per_arm,powered_at_actual_n
+0.1,1668244,False
+0.2,418547,False
+0.3,186681,False
+0.5,67679,True
+0.75,30342,True
+1.0,17214,True

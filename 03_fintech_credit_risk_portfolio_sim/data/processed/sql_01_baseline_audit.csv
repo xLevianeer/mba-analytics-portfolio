@@ -1,0 +1,2 @@
+total_loans,total_exposure_dollars,avg_loan_size,avg_interest_rate_pct,portfolio_default_rate_pct,dollar_weighted_default_pct,missing_int_rate_rows,missing_emp_len_rows
+32574,312320100.0,9588.02,11.01,21.82,24.68,0,895

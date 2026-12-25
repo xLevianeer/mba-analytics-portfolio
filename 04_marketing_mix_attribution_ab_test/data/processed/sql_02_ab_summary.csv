@@ -1,0 +1,3 @@
+experiment_arm,landing_page,users,conversions,conversion_rate_pct
+control,old_page,145274,17489,12.0386
+treatment,new_page,145310,17264,11.8808

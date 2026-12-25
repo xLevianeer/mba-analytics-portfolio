@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1.0'>
+<title>Project 05 | AI VoC &amp; Cost-to-Serve Dashboard</title><style>
+  :root { --navy:#0F2942; --teal:#0E8A7D; --coral:#D9534F; --amber:#E59A24; --bg:#F4F7FA; --card:#fff; --border:#E2E8F0; --muted:#64748B; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:#1E293B; line-height:1.5; }
+  header { background:linear-gradient(135deg,var(--navy),#163B5C); color:#fff; padding:30px 36px; }
+  .eyebrow { font-size:12px; letter-spacing:1.4px; text-transform:uppercase; color:#7DD3C8; font-weight:700; }
+  header h1 { font-size:26px; margin-top:6px; } header p { font-size:14px; color:#CBD5E1; margin-top:4px; max-width:860px; }
+  main { max-width:1240px; margin:24px auto; padding:0 24px 48px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-top:4px solid var(--navy); border-radius:10px; padding:16px 18px; }
+  .kpi.teal { border-top-color:var(--teal); } .kpi.coral { border-top-color:var(--coral); } .kpi.amber { border-top-color:var(--amber); }
+  .kpi .lbl { font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:600; }
+  .kpi .val { font-size:24px; font-weight:800; color:var(--navy); margin:4px 0 2px; }
+  .kpi .sub { font-size:12px; color:var(--muted); }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media(max-width:920px){ .grid-2{ grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:20px; box-shadow:0 2px 6px rgba(15,41,66,0.04); }
+  .card h2 { font-size:16px; color:var(--navy); margin-bottom:6px; }
+  .card .desc { font-size:12.5px; color:var(--muted); margin-bottom:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { background:#F1F5F9; color:var(--navy); padding:8px 10px; text-align:left; font-size:11.5px; text-transform:uppercase; border-bottom:2px solid var(--border); }
+  td { padding:8px 10px; border-bottom:1px solid var(--border); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .b-teal { background:#CCFBF1; color:#115E59; } .b-coral { background:#FEE2E2; color:#991B1B; }
+  img.chart { width:100%; border-radius:8px; border:1px solid var(--border); margin-top:8px; }
+  a.btn { display:inline-block; background:var(--teal); color:#fff; text-decoration:none; padding:8px 14px; border-radius:6px; font-size:13px; font-weight:600; margin-right:8px; margin-top:10px; }
+  a.btn.sec { background:#fff; color:var(--navy); border:1px solid var(--border); }
+  footer { text-align:center; font-size:12px; color:var(--muted); padding:16px; }
+</style></head><body>
+<header><div class='eyebrow'>MBA Analytics Portfolio · Project 05</div>
+<h1>AI-Powered Voice-of-Customer &amp; Cost-to-Serve Analytics</h1>
+<p>14,640 real US Airline customer tweets classified with handle-stripped NLP models validated against human gold labels, joined to unit cost-to-serve economics, z-score anomaly briefs, and a To-Be process BRD.</p></header>
+<main>
+<section class='kpis'>
+  <div class='kpi'><div class='lbl'>Tweets Analyzed</div><div class='val'>14,640</div><div class='sub'>9,178 negative</div></div>
+  <div class='kpi teal'><div class='lbl'>Sentiment Accuracy</div><div class='val'>78.48%</div><div class='sub'>Macro-F1: 0.7379</div></div>
+  <div class='kpi teal'><div class='lbl'>Theme Accuracy</div><div class='val'>72.43%</div><div class='sub'>6 classes | wF1: 0.7281</div></div>
+  <div class='kpi coral'><div class='lbl'>Dollars at Risk</div><div class='val'>$934K</div><div class='sub'>Modeled cost + churn</div></div>
+  <div class='kpi amber'><div class='lbl'>Addressable Savings</div><div class='val'>$299K</div><div class='sub'>Automated deflection</div></div>
+</section>
+<div class='grid-2'>
+  <div class='card'><h2>Top Issues Ranked by Dollars at Risk</h2><table><thead><tr><th>Theme</th><th class='num'>Vol</th><th class='num'>$ at Risk</th><th class='num'>Savings</th><th>Recommended Fix</th></tr></thead><tbody><tr><td><strong>Customer Service Issue</strong></td><td class='num'>2,910</td><td class='num'>$295,365</td><td class='num'>$118,146</td><td>LLM agent-assist + callback queueing</td></tr><tr><td><strong>Late Flight</strong></td><td class='num'>1,665</td><td class='num'>$166,084</td><td class='num'>$41,521</td><td>Predictive delay alerts + meal voucher bot</td></tr><tr><td><strong>Cancelled Flight</strong></td><td class='num'>847</td><td class='num'>$145,896</td><td class='num'>$51,064</td><td>Proactive auto-rebooking + SMS waiver</td></tr><tr><td><strong>Lost Luggage</strong></td><td class='num'>724</td><td class='num'>$128,872</td><td class='num'>$38,662</td><td>Bag-tag tracking alerts + instant self-claim</td></tr><tr><td><strong>Flight Attendant Complaints</strong></td><td class='num'>481</td><td class='num'>$54,112</td><td class='num'>$10,822</td><td>QA coaching + VIP apology workflow</td></tr><tr><td><strong>Bad Flight</strong></td><td class='num'>580</td><td class='num'>$43,500</td><td class='num'>$6,525</td><td>Seat/amenity triage + post-flight credit</td></tr><tr><td><strong>Flight Booking Problems</strong></td><td class='num'>529</td><td class='num'>$41,791</td><td class='num'>$18,806</td><td>Self-service itinerary modify UX fix</td></tr></tbody></table></div>
+  <div class='card'><h2>Detected Daily Complaint Spikes (z ≥ 1.8σ)</h2><table><thead><tr><th>Date</th><th>Carrier</th><th class='num'>Neg</th><th class='num'>Avg</th><th class='num'>Z</th></tr></thead><tbody><tr><td>2015-02-22</td><td><strong>Delta</strong></td><td class='num'>255</td><td class='num'>106.1</td><td class='num'><span class='badge b-coral'>+2.12σ</span></td></tr><tr><td>2015-02-22</td><td><strong>US Airways</strong></td><td class='num'>561</td><td class='num'>282.9</td><td class='num'><span class='badge b-coral'>+2.08σ</span></td></tr><tr><td>2015-02-21</td><td><strong>Southwest</strong></td><td class='num'>257</td><td class='num'>148.2</td><td class='num'><span class='badge b-coral'>+1.95σ</span></td></tr></tbody></table></div>
+</div>
+<div class='grid-2'>
+  <div class='card'><h2>Naive Volume vs. MBA Dollars at Risk</h2><img class='chart' src='visuals/01_volume_vs_dollars_at_risk.png' alt='Volume vs Dollars'></div>
+  <div class='card'><h2>CX Automation ROI Roadmap</h2><img class='chart' src='visuals/04_cx_roi_roadmap.png' alt='ROI Roadmap'></div>
+</div>
+</main><footer>MBA Analytics Portfolio · Project 05 · <a href='../index.html'>← Back to Portfolio Index</a></footer></body></html>

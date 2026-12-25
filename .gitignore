@@ -1,0 +1,10 @@
+# Python caches & temporary artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Large raw/binary databases (>3MB) — download/regenerate locally via Python scripts
+*.db
+04_marketing_mix_attribution_ab_test/data/raw/ab_data.csv
+05_ai_voc_cost_to_serve_analytics/data/raw/airline_tweets.csv

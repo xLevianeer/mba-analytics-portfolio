@@ -1,0 +1,301 @@
+{
+  "ab_test": {
+    "raw_rows": 294478,
+    "mismatched_removed": 3893,
+    "duplicate_users_removed": 1,
+    "clean_users": 290584,
+    "control_n": 145274,
+    "treatment_n": 145310,
+    "control_cvr_pct": 12.0386,
+    "treatment_cvr_pct": 11.8808,
+    "abs_lift_pp": -0.1578,
+    "rel_lift_pct": -1.31,
+    "ci_95_low_pp": -0.3938,
+    "ci_95_high_pp": 0.0781,
+    "z_stat": -1.311,
+    "p_value_two_sided": 0.1899,
+    "srm_chi2": 0.0045,
+    "srm_p_value": 0.9468,
+    "srm_passed": true,
+    "mde_80pct_power_pp": 0.338,
+    "verdict": "DO NOT SHIP \u2014 No statistically significant lift (95% CI spans 0; upper bound too small to justify rollout cost).",
+    "daily_trend": [
+      {
+        "visit_date": "2017-01-02",
+        "control_users": 2859,
+        "treatment_users": 2853,
+        "control_cvr_pct": 12.557,
+        "treatment_cvr_pct": 11.987,
+        "diff_pp": -0.5700000000000003
+      },
+      {
+        "visit_date": "2017-01-03",
+        "control_users": 6590,
+        "treatment_users": 6618,
+        "control_cvr_pct": 11.381,
+        "treatment_cvr_pct": 11.378,
+        "diff_pp": -0.0030000000000001137
+      },
+      {
+        "visit_date": "2017-01-04",
+        "control_users": 6578,
+        "treatment_users": 6541,
+        "control_cvr_pct": 12.192,
+        "treatment_cvr_pct": 11.665,
+        "diff_pp": -0.527000000000001
+      },
+      {
+        "visit_date": "2017-01-05",
+        "control_users": 6427,
+        "treatment_users": 6505,
+        "control_cvr_pct": 12.323,
+        "treatment_cvr_pct": 11.499,
+        "diff_pp": -0.8239999999999998
+      },
+      {
+        "visit_date": "2017-01-06",
+        "control_users": 6606,
+        "treatment_users": 6747,
+        "control_cvr_pct": 11.535,
+        "treatment_cvr_pct": 12.346,
+        "diff_pp": 0.8109999999999999
+      },
+      {
+        "visit_date": "2017-01-07",
+        "control_users": 6604,
+        "treatment_users": 6609,
+        "control_cvr_pct": 12.099,
+        "treatment_cvr_pct": 11.621,
+        "diff_pp": -0.47799999999999976
+      },
+      {
+        "visit_date": "2017-01-08",
+        "control_users": 6687,
+        "treatment_users": 6700,
+        "control_cvr_pct": 11.889,
+        "treatment_cvr_pct": 12.075,
+        "diff_pp": 0.18599999999999994
+      },
+      {
+        "visit_date": "2017-01-09",
+        "control_users": 6628,
+        "treatment_users": 6615,
+        "control_cvr_pct": 11.964,
+        "treatment_cvr_pct": 11.807,
+        "diff_pp": -0.15700000000000003
+      },
+      {
+        "visit_date": "2017-01-10",
+        "control_users": 6654,
+        "treatment_users": 6696,
+        "control_cvr_pct": 11.286,
+        "treatment_cvr_pct": 12.634,
+        "diff_pp": 1.3480000000000008
+      },
+      {
+        "visit_date": "2017-01-11",
+        "control_users": 6688,
+        "treatment_users": 6673,
+        "control_cvr_pct": 11.887,
+        "treatment_cvr_pct": 11.509,
+        "diff_pp": -0.3780000000000001
+      },
+      {
+        "visit_date": "2017-01-12",
+        "control_users": 6522,
+        "treatment_users": 6637,
+        "control_cvr_pct": 12.205,
+        "treatment_cvr_pct": 12.234,
+        "diff_pp": 0.028999999999999915
+      },
+      {
+        "visit_date": "2017-01-13",
+        "control_users": 6552,
+        "treatment_users": 6508,
+        "control_cvr_pct": 11.691,
+        "treatment_cvr_pct": 11.125,
+        "diff_pp": -0.5660000000000007
+      },
+      {
+        "visit_date": "2017-01-14",
+        "control_users": 6548,
+        "treatment_users": 6599,
+        "control_cvr_pct": 12.676,
+        "treatment_cvr_pct": 11.926,
+        "diff_pp": -0.75
+      },
+      {
+        "visit_date": "2017-01-15",
+        "control_users": 6714,
+        "treatment_users": 6549,
+        "control_cvr_pct": 12.049,
+        "treatment_cvr_pct": 11.345,
+        "diff_pp": -0.7039999999999988
+      },
+      {
+        "visit_date": "2017-01-16",
+        "control_users": 6591,
+        "treatment_users": 6545,
+        "control_cvr_pct": 12.183,
+        "treatment_cvr_pct": 11.917,
+        "diff_pp": -0.266
+      },
+      {
+        "visit_date": "2017-01-17",
+        "control_users": 6617,
+        "treatment_users": 6538,
+        "control_cvr_pct": 12.287,
+        "treatment_cvr_pct": 12.726,
+        "diff_pp": 0.43900000000000006
+      },
+      {
+        "visit_date": "2017-01-18",
+        "control_users": 6482,
+        "treatment_users": 6603,
+        "control_cvr_pct": 12.481,
+        "treatment_cvr_pct": 12.479,
+        "diff_pp": -0.002000000000000668
+      },
+      {
+        "visit_date": "2017-01-19",
+        "control_users": 6578,
+        "treatment_users": 6552,
+        "control_cvr_pct": 11.995,
+        "treatment_cvr_pct": 11.722,
+        "diff_pp": -0.2729999999999997
+      },
+      {
+        "visit_date": "2017-01-20",
+        "control_users": 6534,
+        "treatment_users": 6679,
+        "control_cvr_pct": 11.524,
+        "treatment_cvr_pct": 11.768,
+        "diff_pp": 0.24400000000000155
+      },
+      {
+        "visit_date": "2017-01-21",
+        "control_users": 6749,
+        "treatment_users": 6560,
+        "control_cvr_pct": 12.594,
+        "treatment_cvr_pct": 11.57,
+        "diff_pp": -1.0239999999999991
+      },
+      {
+        "visit_date": "2017-01-22",
+        "control_users": 6596,
+        "treatment_users": 6669,
+        "control_cvr_pct": 11.916,
+        "treatment_cvr_pct": 11.801,
+        "diff_pp": -0.11500000000000021
+      },
+      {
+        "visit_date": "2017-01-23",
+        "control_users": 6716,
+        "treatment_users": 6633,
+        "control_cvr_pct": 12.567,
+        "treatment_cvr_pct": 12.106,
+        "diff_pp": -0.4610000000000003
+      },
+      {
+        "visit_date": "2017-01-24",
+        "control_users": 3754,
+        "treatment_users": 3681,
+        "control_cvr_pct": 11.801,
+        "treatment_cvr_pct": 12.171,
+        "diff_pp": 0.3699999999999992
+      }
+    ],
+    "power_table": [
+      {
+        "mde_pp": 0.1,
+        "required_n_per_arm": 1668244,
+        "powered_at_actual_n": false
+      },
+      {
+        "mde_pp": 0.2,
+        "required_n_per_arm": 418547,
+        "powered_at_actual_n": false
+      },
+      {
+        "mde_pp": 0.3,
+        "required_n_per_arm": 186681,
+        "powered_at_actual_n": false
+      },
+      {
+        "mde_pp": 0.5,
+        "required_n_per_arm": 67679,
+        "powered_at_actual_n": true
+      },
+      {
+        "mde_pp": 0.75,
+        "required_n_per_arm": 30342,
+        "powered_at_actual_n": true
+      },
+      {
+        "mde_pp": 1.0,
+        "required_n_per_arm": 17214,
+        "powered_at_actual_n": true
+      }
+    ]
+  },
+  "mmm": {
+    "ols_r2": 0.8972,
+    "ols_rmse": 1.669,
+    "mmm_r2": 0.8872,
+    "mmm_rmse": 1.748,
+    "vif": {
+      "TV": 1.005,
+      "radio": 1.145,
+      "newspaper": 1.145
+    },
+    "base_intercept_sales_k": 0.0,
+    "avg_period_budget_k": 200.86,
+    "current_expected_sales_k": 15.53,
+    "optimal_expected_sales_k": 16.71,
+    "incremental_sales_lift_pct": 7.61,
+    "incremental_sales_units_k_per_period": 1.18,
+    "incremental_contrib_k_total_200p": 2362.9,
+    "channels": [
+      {
+        "channel": "Tv",
+        "current_spend_k": 147.04,
+        "current_share_pct": 73.2,
+        "optimal_spend_k": 149.59,
+        "optimal_share_pct": 74.5,
+        "spend_shift_pct": 1.7,
+        "current_contrib_units_k": 9.47,
+        "avg_roi_x": 0.64,
+        "marginal_roi_at_curr_x": 0.4,
+        "adstock_decay": 0.05,
+        "half_sat_k": 247.55
+      },
+      {
+        "channel": "Radio",
+        "current_spend_k": 23.26,
+        "current_share_pct": 11.6,
+        "optimal_spend_k": 31.41,
+        "optimal_share_pct": 15.6,
+        "spend_shift_pct": 35.0,
+        "current_contrib_units_k": 6.07,
+        "avg_roi_x": 2.61,
+        "marginal_roi_at_curr_x": 1.49,
+        "adstock_decay": 0.05,
+        "half_sat_k": 34.28
+      },
+      {
+        "channel": "Newspaper",
+        "current_spend_k": 30.55,
+        "current_share_pct": 15.2,
+        "optimal_spend_k": 19.86,
+        "optimal_share_pct": 9.9,
+        "spend_shift_pct": -35.0,
+        "current_contrib_units_k": 0.0,
+        "avg_roi_x": 0.0,
+        "marginal_roi_at_curr_x": 0.0,
+        "adstock_decay": 0.0,
+        "half_sat_k": 45.83
+      }
+    ],
+    "unit_contrib_assumption": 10.0
+  }
+}

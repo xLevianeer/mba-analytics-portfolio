@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1.0'>
+<title>Project 03 | Fintech Credit Risk Dashboard</title><style>
+  :root { --navy:#0F2942; --teal:#0E8A7D; --coral:#D9534F; --amber:#E59A24; --bg:#F4F7FA; --card:#fff; --border:#E2E8F0; --muted:#64748B; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:#1E293B; line-height:1.5; }
+  header { background:linear-gradient(135deg,var(--navy),#163B5C); color:#fff; padding:30px 36px; }
+  .eyebrow { font-size:12px; letter-spacing:1.4px; text-transform:uppercase; color:#7DD3C8; font-weight:700; }
+  header h1 { font-size:26px; margin-top:6px; } header p { font-size:14px; color:#CBD5E1; margin-top:4px; max-width:860px; }
+  main { max-width:1240px; margin:24px auto; padding:0 24px 48px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-top:4px solid var(--navy); border-radius:10px; padding:16px 18px; }
+  .kpi.teal { border-top-color:var(--teal); } .kpi.coral { border-top-color:var(--coral); } .kpi.amber { border-top-color:var(--amber); }
+  .kpi .lbl { font-size:11.5px; color:var(--muted); text-transform:uppercase; font-weight:600; }
+  .kpi .val { font-size:24px; font-weight:800; color:var(--navy); margin:4px 0 2px; }
+  .kpi .sub { font-size:12px; color:var(--muted); }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media(max-width:920px){ .grid-2{ grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin-bottom:20px; box-shadow:0 2px 6px rgba(15,41,66,0.04); }
+  .card h2 { font-size:16px; color:var(--navy); margin-bottom:6px; }
+  .card .desc { font-size:12.5px; color:var(--muted); margin-bottom:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { background:#F1F5F9; color:var(--navy); padding:8px 10px; text-align:left; font-size:11.5px; text-transform:uppercase; border-bottom:2px solid var(--border); }
+  td { padding:8px 10px; border-bottom:1px solid var(--border); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .b-teal { background:#CCFBF1; color:#115E59; } .b-coral { background:#FEE2E2; color:#991B1B; }
+  img.chart { width:100%; border-radius:8px; border:1px solid var(--border); margin-top:8px; }
+  a.btn { display:inline-block; background:var(--teal); color:#fff; text-decoration:none; padding:8px 14px; border-radius:6px; font-size:13px; font-weight:600; margin-right:8px; margin-top:10px; }
+  a.btn.sec { background:#fff; color:var(--navy); border:1px solid var(--border); }
+  footer { text-align:center; font-size:12px; color:var(--muted); padding:16px; }
+</style></head><body>
+<header><div class='eyebrow'>MBA Analytics Portfolio · Project 03</div>
+<h1>Fintech Credit Risk, Pricing &amp; Monte Carlo Stress Simulator</h1>
+<p>Consumer lending risk engine across 32,574 loans ($312.3M exposure) combining SQL spread analytics, calibrated Gradient Boosting PD modeling (0.9306 AUC), profit-optimal cutoff policy, and 10,000-trial downturn stress tests.</p></header>
+<main>
+<section class='kpis'>
+  <div class='kpi'><div class='lbl'>Portfolio Exposure</div><div class='val'>$312.3M</div><div class='sub'>32,574 clean loans</div></div>
+  <div class='kpi coral'><div class='lbl'>Baseline Default %</div><div class='val'>21.82%</div><div class='sub'>Approve-all: $-14.48M</div></div>
+  <div class='kpi teal'><div class='lbl'>Best Model (GB)</div><div class='val'>0.9306</div><div class='sub'>Gini 0.861 | KS 0.719</div></div>
+  <div class='kpi teal'><div class='lbl'>Optimal PD Cutoff</div><div class='val'>0.07</div><div class='sub'>49.53% approved</div></div>
+  <div class='kpi teal'><div class='lbl'>Net Profit Swing</div><div class='val'>+$17.49M</div><div class='sub'>Optimal: +$3.01M</div></div>
+  <div class='kpi amber'><div class='lbl'>Severe VaR (95%)</div><div class='val'>$-11.7M</div><div class='sub'>2.25x PD + LGD shock</div></div>
+</section>
+<div class='grid-2'>
+  <div class='card'><h2>Loan Grade Risk–Return Spreads</h2><table><thead><tr><th>Grade</th><th class='num'>Loans</th><th class='num'>APR</th><th class='num'>Default %</th><th class='num'>Est. Spread</th></tr></thead><tbody><tr><td><strong>Grade A</strong></td><td class='num'>10,776</td><td class='num'>7.3%</td><td class='num'>10.0%</td><td class='num'><span class='badge b-coral'>-5.4%</span></td></tr><tr><td><strong>Grade B</strong></td><td class='num'>10,448</td><td class='num'>11.0%</td><td class='num'>16.3%</td><td class='num'><span class='badge b-coral'>-6.9%</span></td></tr><tr><td><strong>Grade C</strong></td><td class='num'>6,456</td><td class='num'>13.5%</td><td class='num'>20.7%</td><td class='num'><span class='badge b-coral'>-8.3%</span></td></tr><tr><td><strong>Grade D</strong></td><td class='num'>3,625</td><td class='num'>15.4%</td><td class='num'>59.0%</td><td class='num'><span class='badge b-coral'>-37.6%</span></td></tr><tr><td><strong>Grade E</strong></td><td class='num'>964</td><td class='num'>17.0%</td><td class='num'>64.4%</td><td class='num'><span class='badge b-coral'>-41.3%</span></td></tr><tr><td><strong>Grade F</strong></td><td class='num'>241</td><td class='num'>18.6%</td><td class='num'>70.5%</td><td class='num'><span class='badge b-coral'>-45.9%</span></td></tr><tr><td><strong>Grade G</strong></td><td class='num'>64</td><td class='num'>20.2%</td><td class='num'>98.4%</td><td class='num'><span class='badge b-coral'>-69.2%</span></td></tr></tbody></table></div>
+  <div class='card'><h2>10,000-Trial Monte Carlo Stress Test</h2><table><thead><tr><th>Scenario</th><th class='num'>Mean</th><th class='num'>P5 VaR</th><th class='num'>P1 Tail</th><th class='num'>P(Loss)</th></tr></thead><tbody><tr><td><strong>Base Case (1.0x PD)</strong></td><td class='num'>$+2.52M</td><td class='num'>$+1.27M</td><td class='num'>$+0.59M</td><td class='num'>0.2%</td></tr><tr><td><strong>Mild Recession (1.5x PD)</strong></td><td class='num'>$-0.05M</td><td class='num'>$-3.35M</td><td class='num'>$-5.57M</td><td class='num'>45.7%</td></tr><tr><td><strong>Severe Recession (2.25x PD)</strong></td><td class='num'>$-4.16M</td><td class='num'>$-11.73M</td><td class='num'>$-15.94M</td><td class='num'>88.2%</td></tr></tbody></table></div>
+</div>
+<div class='grid-2'>
+  <div class='card'><h2>Approval Policy Cutoff Curve</h2><img class='chart' src='visuals/04_profit_approval_cutoff.png' alt='Profit cutoff'></div>
+  <div class='card'><h2>Monte Carlo Profit Distributions</h2><img class='chart' src='visuals/05_monte_carlo_stress_test.png' alt='Monte Carlo'></div>
+</div>
+</main><footer>MBA Analytics Portfolio · Project 03 · <a href='../index.html'>← Back to Portfolio Index</a></footer></body></html>

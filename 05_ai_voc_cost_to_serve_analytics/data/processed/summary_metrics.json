@@ -1,0 +1,315 @@
+{
+  "total_tweets": 14640,
+  "negative_tweets": 9178,
+  "total_dollars_at_risk": 933541.5,
+  "total_addressable_savings": 298581.0,
+  "nlp_evaluation": {
+    "sentiment_accuracy_pct": 78.48,
+    "sentiment_macro_f1": 0.7379,
+    "sentiment_test_n": 2928,
+    "theme_classes": 6,
+    "theme_accuracy_pct": 72.43,
+    "theme_weighted_f1": 0.7281,
+    "theme_test_n": 1451,
+    "top_evidence_terms": {
+      "Bad Flight": [
+        "wifi",
+        "plane",
+        "seats",
+        "seat",
+        "tv",
+        "entertainment"
+      ],
+      "Cancelled Flight": [
+        "cancelled",
+        "cancelled flightled",
+        "flightled",
+        "cancelled flighted",
+        "flighted",
+        "flight cancelled"
+      ],
+      "Customer Service Issue": [
+        "service",
+        "customer",
+        "hold",
+        "phone",
+        "on hold",
+        "customer service"
+      ],
+      "Flight Booking Problems": [
+        "book",
+        "booked",
+        "miles",
+        "rebook",
+        "website",
+        "ticket"
+      ],
+      "Late Flight": [
+        "delayed",
+        "delay",
+        "delays",
+        "hours",
+        "late flight",
+        "late"
+      ],
+      "Lost Luggage": [
+        "bag",
+        "luggage",
+        "bags",
+        "baggage",
+        "lost",
+        "my bag"
+      ]
+    },
+    "confusion_matrix_labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix": [
+      [
+        1523,
+        244,
+        68
+      ],
+      [
+        121,
+        441,
+        58
+      ],
+      [
+        59,
+        80,
+        334
+      ]
+    ]
+  },
+  "airline_benchmark": [
+    {
+      "airline": "US Airways",
+      "total_mentions": 2913,
+      "negative_mentions": 2263,
+      "negative_rate_pct": 77.69,
+      "positive_mentions": 269,
+      "avg_viral_retweets": 0.085
+    },
+    {
+      "airline": "American",
+      "total_mentions": 2759,
+      "negative_mentions": 1960,
+      "negative_rate_pct": 71.04,
+      "positive_mentions": 336,
+      "avg_viral_retweets": 0.042
+    },
+    {
+      "airline": "United",
+      "total_mentions": 3822,
+      "negative_mentions": 2633,
+      "negative_rate_pct": 68.89,
+      "positive_mentions": 492,
+      "avg_viral_retweets": 0.11
+    },
+    {
+      "airline": "Southwest",
+      "total_mentions": 2420,
+      "negative_mentions": 1186,
+      "negative_rate_pct": 49.01,
+      "positive_mentions": 570,
+      "avg_viral_retweets": 0.06
+    },
+    {
+      "airline": "Delta",
+      "total_mentions": 2222,
+      "negative_mentions": 955,
+      "negative_rate_pct": 42.98,
+      "positive_mentions": 544,
+      "avg_viral_retweets": 0.113
+    },
+    {
+      "airline": "Virgin America",
+      "total_mentions": 504,
+      "negative_mentions": 181,
+      "negative_rate_pct": 35.91,
+      "positive_mentions": 152,
+      "avg_viral_retweets": 0.052
+    }
+  ],
+  "themes_roi": [
+    {
+      "issue_theme": "Customer Service Issue",
+      "complaint_volume": 2910,
+      "volume_share_pct": 31.71,
+      "unit_handling_cost_usd": 34.0,
+      "avg_comp_voucher_usd": 45.0,
+      "churn_risk_mult": 1.15,
+      "est_direct_cost_usd": 144772.5,
+      "est_total_dollars_at_risk": 295365.0,
+      "rank_by_volume": 1,
+      "rank_by_dollars_at_risk": 1,
+      "recommended_fix": "LLM agent-assist + callback queueing",
+      "est_deflection_pct": 0.4,
+      "est_annualized_savings_usd": 118146.0
+    },
+    {
+      "issue_theme": "Late Flight",
+      "complaint_volume": 1665,
+      "volume_share_pct": 18.14,
+      "unit_handling_cost_usd": 26.0,
+      "avg_comp_voucher_usd": 95.0,
+      "churn_risk_mult": 0.9,
+      "est_direct_cost_usd": 98651.25,
+      "est_total_dollars_at_risk": 166083.75,
+      "rank_by_volume": 2,
+      "rank_by_dollars_at_risk": 2,
+      "recommended_fix": "Predictive delay alerts + meal voucher bot",
+      "est_deflection_pct": 0.25,
+      "est_annualized_savings_usd": 41521.0
+    },
+    {
+      "issue_theme": "Cancelled Flight",
+      "complaint_volume": 847,
+      "volume_share_pct": 9.23,
+      "unit_handling_cost_usd": 38.0,
+      "avg_comp_voucher_usd": 210.0,
+      "churn_risk_mult": 1.35,
+      "est_direct_cost_usd": 94440.5,
+      "est_total_dollars_at_risk": 145895.75,
+      "rank_by_volume": 4,
+      "rank_by_dollars_at_risk": 3,
+      "recommended_fix": "Proactive auto-rebooking + SMS waiver",
+      "est_deflection_pct": 0.35,
+      "est_annualized_savings_usd": 51064.0
+    },
+    {
+      "issue_theme": "Lost Luggage",
+      "complaint_volume": 724,
+      "volume_share_pct": 7.89,
+      "unit_handling_cost_usd": 55.0,
+      "avg_comp_voucher_usd": 165.0,
+      "churn_risk_mult": 1.45,
+      "est_direct_cost_usd": 81631.0,
+      "est_total_dollars_at_risk": 128872.0,
+      "rank_by_volume": 5,
+      "rank_by_dollars_at_risk": 4,
+      "recommended_fix": "Bag-tag tracking alerts + instant self-claim",
+      "est_deflection_pct": 0.3,
+      "est_annualized_savings_usd": 38662.0
+    },
+    {
+      "issue_theme": "Flight Attendant Complaints",
+      "complaint_volume": 481,
+      "volume_share_pct": 5.24,
+      "unit_handling_cost_usd": 42.0,
+      "avg_comp_voucher_usd": 60.0,
+      "churn_risk_mult": 1.1,
+      "est_direct_cost_usd": 30303.0,
+      "est_total_dollars_at_risk": 54112.5,
+      "rank_by_volume": 8,
+      "rank_by_dollars_at_risk": 5,
+      "recommended_fix": "QA coaching + VIP apology workflow",
+      "est_deflection_pct": 0.2,
+      "est_annualized_savings_usd": 10822.0
+    },
+    {
+      "issue_theme": "Bad Flight",
+      "complaint_volume": 580,
+      "volume_share_pct": 6.32,
+      "unit_handling_cost_usd": 22.0,
+      "avg_comp_voucher_usd": 55.0,
+      "churn_risk_mult": 0.75,
+      "est_direct_cost_usd": 23925.0,
+      "est_total_dollars_at_risk": 43500.0,
+      "rank_by_volume": 6,
+      "rank_by_dollars_at_risk": 6,
+      "recommended_fix": "Seat/amenity triage + post-flight credit",
+      "est_deflection_pct": 0.15,
+      "est_annualized_savings_usd": 6525.0
+    },
+    {
+      "issue_theme": "Flight Booking Problems",
+      "complaint_volume": 529,
+      "volume_share_pct": 5.76,
+      "unit_handling_cost_usd": 29.0,
+      "avg_comp_voucher_usd": 40.0,
+      "churn_risk_mult": 0.8,
+      "est_direct_cost_usd": 22747.0,
+      "est_total_dollars_at_risk": 41791.0,
+      "rank_by_volume": 7,
+      "rank_by_dollars_at_risk": 7,
+      "recommended_fix": "Self-service itinerary modify UX fix",
+      "est_deflection_pct": 0.45,
+      "est_annualized_savings_usd": 18806.0
+    },
+    {
+      "issue_theme": "Can't Tell",
+      "complaint_volume": 1190,
+      "volume_share_pct": 12.97,
+      "unit_handling_cost_usd": 15.0,
+      "avg_comp_voucher_usd": 10.0,
+      "churn_risk_mult": 0.3,
+      "est_direct_cost_usd": 22015.0,
+      "est_total_dollars_at_risk": 38080.0,
+      "rank_by_volume": 3,
+      "rank_by_dollars_at_risk": 8,
+      "recommended_fix": "Intent clarification prompt in chat bot",
+      "est_deflection_pct": 0.2,
+      "est_annualized_savings_usd": 7616.0
+    },
+    {
+      "issue_theme": "Damaged Luggage",
+      "complaint_volume": 74,
+      "volume_share_pct": 0.81,
+      "unit_handling_cost_usd": 48.0,
+      "avg_comp_voucher_usd": 140.0,
+      "churn_risk_mult": 1.05,
+      "est_direct_cost_usd": 7178.0,
+      "est_total_dollars_at_risk": 10674.5,
+      "rank_by_volume": 10,
+      "rank_by_dollars_at_risk": 9,
+      "recommended_fix": "Ramp audit + photo-based claim automation",
+      "est_deflection_pct": 0.25,
+      "est_annualized_savings_usd": 2669.0
+    },
+    {
+      "issue_theme": "longlines",
+      "complaint_volume": 178,
+      "volume_share_pct": 1.94,
+      "unit_handling_cost_usd": 18.0,
+      "avg_comp_voucher_usd": 25.0,
+      "churn_risk_mult": 0.55,
+      "est_direct_cost_usd": 4761.5,
+      "est_total_dollars_at_risk": 9167.0,
+      "rank_by_volume": 9,
+      "rank_by_dollars_at_risk": 10,
+      "recommended_fix": "Mobile bag-drop & queue load balancing",
+      "est_deflection_pct": 0.3,
+      "est_annualized_savings_usd": 2750.0
+    }
+  ],
+  "anomalies": [
+    {
+      "airline": "Delta",
+      "date": "2015-02-22",
+      "negative_tweets": 255,
+      "airline_daily_avg": 106.1,
+      "z_score": 2.12,
+      "neg_pct": 62.5
+    },
+    {
+      "airline": "US Airways",
+      "date": "2015-02-22",
+      "negative_tweets": 561,
+      "airline_daily_avg": 282.9,
+      "z_score": 2.08,
+      "neg_pct": 86.6
+    },
+    {
+      "airline": "Southwest",
+      "date": "2015-02-21",
+      "negative_tweets": 257,
+      "airline_daily_avg": 148.2,
+      "z_score": 1.95,
+      "neg_pct": 69.5
+    }
+  ]
+}
