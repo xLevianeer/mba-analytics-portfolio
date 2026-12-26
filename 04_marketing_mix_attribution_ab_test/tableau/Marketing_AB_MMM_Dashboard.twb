@@ -1,0 +1,210 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2026.3.0 (20263.26.1214.1327)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource caption='A/B Daily Conversion Trend (290K Users)' inline='true' name='federated.mkt04' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='sql_03_ab_daily.csv' name='textscan.mkt04'>
+            <connection class='textscan' directory='Data' filename='sql_03_ab_daily.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.mkt04' name='sql_03_ab_daily.csv' table='[sql_03_ab_daily.csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=',' />
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>visit_date</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[visit_date]</local-name>
+            <parent-name>[sql_03_ab_daily.csv]</parent-name>
+            <remote-alias>visit_date</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>control_users</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[control_users]</local-name>
+            <parent-name>[sql_03_ab_daily.csv]</parent-name>
+            <remote-alias>control_users</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>treatment_users</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[treatment_users]</local-name>
+            <parent-name>[sql_03_ab_daily.csv]</parent-name>
+            <remote-alias>treatment_users</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>control_cvr_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[control_cvr_pct]</local-name>
+            <parent-name>[sql_03_ab_daily.csv]</parent-name>
+            <remote-alias>control_cvr_pct</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>treatment_cvr_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[treatment_cvr_pct]</local-name>
+            <parent-name>[sql_03_ab_daily.csv]</parent-name>
+            <remote-alias>treatment_cvr_pct</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption='Daily Lift (Trt - Ctrl pp)' datatype='real' default-format='+0.00;-0.00' name='[Calc_LiftPP]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='AVG([treatment_cvr_pct]) - AVG([control_cvr_pct])' />
+      </column>
+      <column caption='Total Daily Users' datatype='integer' name='[Calc_TotalUsers]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([control_users]) + SUM([treatment_users])' />
+      </column>
+      <column datatype='date' name='[visit_date]' role='dimension' type='ordinal' />
+      <column datatype='integer' name='[control_users]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[treatment_users]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='0.00' name='[control_cvr_pct]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='0.00' name='[treatment_cvr_pct]' role='measure' type='quantitative' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Daily Lift (pp)'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontcolor='#0F2942' fontsize='12'>Daily Conversion Lift (Treatment − Control, pp)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='A/B Daily Conversion Trend (290K Users)' name='federated.mkt04' /></datasources>
+          <datasource-dependencies datasource='federated.mkt04'>
+            <column caption='Daily Lift (Trt - Ctrl pp)' datatype='real' default-format='+0.00;-0.00' name='[Calc_LiftPP]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='AVG([treatment_cvr_pct]) - AVG([control_cvr_pct])' />
+            </column>
+            <column datatype='date' name='[visit_date]' role='dimension' type='ordinal' />
+            <column-instance column='[visit_date]' derivation='None' name='[none:visit_date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calc_LiftPP]' derivation='User' name='[usr:Calc_LiftPP:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'><format attr='band-size' scope='rows' value='1' /></style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.mkt04].[usr:Calc_LiftPP:qk]' />
+              <text column='[federated.mkt04].[usr:Calc_LiftPP:qk]' />
+            </encodings>
+            <style><style-rule element='mark'><format attr='mark-labels-show' value='true' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[federated.mkt04].[usr:Calc_LiftPP:qk]</rows>
+        <cols>[federated.mkt04].[none:visit_date:ok]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Daily Traffic Split'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontcolor='#0F2942' fontsize='12'>Daily Users — Control vs. Treatment (SRM Check)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='A/B Daily Conversion Trend (290K Users)' name='federated.mkt04' /></datasources>
+          <datasource-dependencies datasource='federated.mkt04'>
+            <column caption='Total Daily Users' datatype='integer' name='[Calc_TotalUsers]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([control_users]) + SUM([treatment_users])' />
+            </column>
+            <column datatype='date' name='[visit_date]' role='dimension' type='ordinal' />
+            <column datatype='integer' name='[control_users]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[treatment_users]' role='measure' type='quantitative' />
+            <column-instance column='[visit_date]' derivation='None' name='[none:visit_date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[control_users]' derivation='Sum' name='[sum:control_users:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[treatment_users]' derivation='Sum' name='[sum:treatment_users:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.mkt04].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.mkt04].[sum:control_users:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.mkt04].[sum:treatment_users:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <slices><column>[federated.mkt04].[:Measure Names]</column></slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'><format attr='band-size' scope='rows' value='1' /></style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            <encodings>
+              <text column='[federated.mkt04].[Multiple Values]' />
+            </encodings>
+            <style><style-rule element='mark'><format attr='mark-labels-show' value='true' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[federated.mkt04].[:Measure Names]</rows>
+        <cols>[federated.mkt04].[none:visit_date:ok]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='AB Experimentation Dashboard'>
+      <style />
+      <size maxheight='820' maxwidth='1260' minheight='820' minwidth='1260' />
+      <zones>
+        <zone h='100000' id='100' type='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='101' type='layout-flow' param='vert' w='98000' x='1000' y='1000'>
+            <zone forceUpdate='true' h='8000' id='1' type='text' w='97600' x='1200' y='1500'>
+              <formatted-text><run bold='true' fontcolor='#0F2942' fontsize='15'>E-Commerce A/B Test Readout — DO NOT SHIP</run></formatted-text>
+              <zone-style><format attr='margin' value='2' /><format attr='padding' value='6' /><format attr='background-color' value='#E6F4F1' /></zone-style>
+            </zone>
+            <zone forceUpdate='true' h='5500' id='2' type='text' w='97600' x='1200' y='9500'>
+              <formatted-text><run fontcolor='#334155' fontsize='10'>290,584 clean users | SRM p = 0.947 (Pass) | Overall Lift: -0.158 pp (p = 0.190) | Pair with MMM optimization (+7.6% flat-budget lift).</run></formatted-text>
+              <zone-style><format attr='margin' value='2' /><format attr='padding' value='4' /><format attr='background-color' value='#F8FAFC' /></zone-style>
+            </zone>
+            <zone h='40000' id='3' name='Daily Lift (pp)' w='97600' x='1200' y='16000'><zone-style><format attr='margin' value='4' /></zone-style></zone>
+            <zone h='41000' id='4' name='Daily Traffic Split' w='97600' x='1200' y='57000'><zone-style><format attr='margin' value='4' /></zone-style></zone>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name='Daily Lift (pp)'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='Daily Traffic Split'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='dashboard' maximized='true' name='AB Experimentation Dashboard'>
+      <viewpoints>
+        <viewpoint name='Daily Lift (pp)' />
+        <viewpoint name='Daily Traffic Split' />
+      </viewpoints>
+      <active id='-1' />
+    </window>
+  </windows>
+</workbook>

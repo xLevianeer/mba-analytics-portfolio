@@ -1,0 +1,7 @@
+// Project 03 — Fintech Credit Risk DAX Measures
+Total Exposure = SUM(tableau_credit_clean[loan_amnt])
+Total Loans = COUNTROWS(tableau_credit_clean)
+Default Rate (PD %) = AVERAGE(tableau_credit_clean[loan_status])
+Avg APR % = AVERAGE(tableau_credit_clean[loan_int_rate]) / 100
+Est Expected Loss (65% LGD) = SUMX(FILTER(tableau_credit_clean, tableau_credit_clean[loan_status] = 1), tableau_credit_clean[loan_amnt] * 0.65)
+Est Net Spread % = ([Avg APR %] * (1 - [Default Rate (PD %)])) - (0.65 * [Default Rate (PD %)]) - 0.055

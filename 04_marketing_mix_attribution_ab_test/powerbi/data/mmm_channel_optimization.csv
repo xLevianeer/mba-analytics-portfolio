@@ -1,0 +1,4 @@
+channel,current_spend_k,current_share_pct,optimal_spend_k,optimal_share_pct,spend_shift_pct,current_contrib_units_k,avg_roi_x,marginal_roi_at_curr_x,adstock_decay,half_sat_k
+Tv,147.04,73.2,149.59,74.5,1.7,9.47,0.64,0.4,0.05,247.55
+Radio,23.26,11.6,31.41,15.6,35.0,6.07,2.61,1.49,0.05,34.28
+Newspaper,30.55,15.2,19.86,9.9,-35.0,0.0,0.0,0.0,0.0,45.83

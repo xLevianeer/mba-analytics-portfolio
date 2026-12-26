@@ -1,0 +1,301 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2026.3.0 (20263.26.1214.1327)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource caption='Consumer Loan Portfolio (32.5K Loans)' inline='true' name='federated.credit03' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='tableau_credit_clean.csv' name='textscan.credit03'>
+            <connection class='textscan' directory='Data' filename='tableau_credit_clean.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.credit03' name='tableau_credit_clean.csv' table='[tableau_credit_clean.csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=',' />
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>loan_grade</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[loan_grade]</local-name>
+            <parent-name>[tableau_credit_clean.csv]</parent-name>
+            <remote-alias>loan_grade</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>loan_intent</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[loan_intent]</local-name>
+            <parent-name>[tableau_credit_clean.csv]</parent-name>
+            <remote-alias>loan_intent</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>person_home_ownership</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[person_home_ownership]</local-name>
+            <parent-name>[tableau_credit_clean.csv]</parent-name>
+            <remote-alias>person_home_ownership</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>cb_person_default_on_file</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[cb_person_default_on_file]</local-name>
+            <parent-name>[tableau_credit_clean.csv]</parent-name>
+            <remote-alias>cb_person_default_on_file</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>loan_amnt</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[loan_amnt]</local-name>
+            <parent-name>[tableau_credit_clean.csv]</parent-name>
+            <remote-alias>loan_amnt</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>loan_int_rate</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[loan_int_rate]</local-name>
+            <parent-name>[tableau_credit_clean.csv]</parent-name>
+            <remote-alias>loan_int_rate</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>loan_percent_income</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[loan_percent_income]</local-name>
+            <parent-name>[tableau_credit_clean.csv]</parent-name>
+            <remote-alias>loan_percent_income</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>loan_status</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[loan_status]</local-name>
+            <parent-name>[tableau_credit_clean.csv]</parent-name>
+            <remote-alias>loan_status</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption='Default Rate (PD %)' datatype='real' default-format='p0.0%' name='[Calc_DefRate]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='AVG([loan_status])' />
+      </column>
+      <column caption='Est. Expected Loss (LGD=65%)' datatype='real' default-format='c&quot;$&quot;#,##0' name='[Calc_ExpLoss]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(IF [loan_status]=1 THEN [loan_amnt] * 0.65 ELSE 0 END)' />
+      </column>
+      <column caption='DTI Band' datatype='string' name='[Calc_DTIBand]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [loan_percent_income] &lt; 0.1 THEN &quot;1. &lt;10%&quot; ELSEIF [loan_percent_income] &lt; 0.2 THEN &quot;2. 10-19%&quot; ELSEIF [loan_percent_income] &lt; 0.3 THEN &quot;3. 20-29%&quot; ELSEIF [loan_percent_income] &lt; 0.4 THEN &quot;4. 30-39%&quot; ELSE &quot;5. 40%+&quot; END' />
+      </column>
+      <column datatype='string' name='[loan_grade]' role='dimension' type='nominal' />
+      <column datatype='string' name='[loan_intent]' role='dimension' type='nominal' />
+      <column datatype='string' name='[person_home_ownership]' role='dimension' type='nominal' />
+      <column datatype='string' name='[cb_person_default_on_file]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0' name='[loan_amnt]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='0.0' name='[loan_int_rate]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='p0.0%' name='[loan_percent_income]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[loan_status]' role='measure' type='quantitative' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Default Rate by Grade'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontcolor='#0F2942' fontsize='12'>Observed Default Rate (PD %) by Loan Grade (A–G)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='Consumer Loan Portfolio (32.5K Loans)' name='federated.credit03' /></datasources>
+          <datasource-dependencies datasource='federated.credit03'>
+            <column caption='Default Rate (PD %)' datatype='real' default-format='p0.0%' name='[Calc_DefRate]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='AVG([loan_status])' />
+            </column>
+            <column datatype='string' name='[loan_grade]' role='dimension' type='nominal' />
+            <column-instance column='[loan_grade]' derivation='None' name='[none:loan_grade:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_DefRate]' derivation='User' name='[usr:Calc_DefRate:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'><format attr='band-size' scope='rows' value='1' /></style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.credit03].[usr:Calc_DefRate:qk]' />
+              <text column='[federated.credit03].[usr:Calc_DefRate:qk]' />
+            </encodings>
+            <style><style-rule element='mark'><format attr='mark-labels-show' value='true' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[federated.credit03].[usr:Calc_DefRate:qk]</rows>
+        <cols>[federated.credit03].[none:loan_grade:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='DTI Risk Cliff'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontcolor='#0F2942' fontsize='12'>Default Rate Jumps 3x Past 30% Loan-to-Income</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='Consumer Loan Portfolio (32.5K Loans)' name='federated.credit03' /></datasources>
+          <datasource-dependencies datasource='federated.credit03'>
+            <column caption='Default Rate (PD %)' datatype='real' default-format='p0.0%' name='[Calc_DefRate]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='AVG([loan_status])' />
+            </column>
+            <column caption='DTI Band' datatype='string' name='[Calc_DTIBand]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [loan_percent_income] &lt; 0.1 THEN &quot;1. &lt;10%&quot; ELSEIF [loan_percent_income] &lt; 0.2 THEN &quot;2. 10-19%&quot; ELSEIF [loan_percent_income] &lt; 0.3 THEN &quot;3. 20-29%&quot; ELSEIF [loan_percent_income] &lt; 0.4 THEN &quot;4. 30-39%&quot; ELSE &quot;5. 40%+&quot; END' />
+            </column>
+            <column-instance column='[Calc_DTIBand]' derivation='None' name='[none:Calc_DTIBand:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_DefRate]' derivation='User' name='[usr:Calc_DefRate:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'><format attr='band-size' scope='rows' value='1' /></style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.credit03].[usr:Calc_DefRate:qk]' />
+              <text column='[federated.credit03].[usr:Calc_DefRate:qk]' />
+            </encodings>
+            <style><style-rule element='mark'><format attr='mark-labels-show' value='true' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[federated.credit03].[usr:Calc_DefRate:qk]</rows>
+        <cols>[federated.credit03].[none:Calc_DTIBand:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Grade Exposure Summary'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontcolor='#0F2942' fontsize='12'>Loan Grade Exposure, Avg APR &amp; Expected Loss</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='Consumer Loan Portfolio (32.5K Loans)' name='federated.credit03' /></datasources>
+          <datasource-dependencies datasource='federated.credit03'>
+            <column caption='Default Rate (PD %)' datatype='real' default-format='p0.0%' name='[Calc_DefRate]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='AVG([loan_status])' />
+            </column>
+            <column caption='Est. Expected Loss (LGD=65%)' datatype='real' default-format='c&quot;$&quot;#,##0' name='[Calc_ExpLoss]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM(IF [loan_status]=1 THEN [loan_amnt] * 0.65 ELSE 0 END)' />
+            </column>
+            <column datatype='string' name='[loan_grade]' role='dimension' type='nominal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0' name='[loan_amnt]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='0.0' name='[loan_int_rate]' role='measure' type='quantitative' />
+            <column-instance column='[loan_grade]' derivation='None' name='[none:loan_grade:nk]' pivot='key' type='nominal' />
+            <column-instance column='[loan_amnt]' derivation='Sum' name='[sum:loan_amnt:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[loan_int_rate]' derivation='Avg' name='[avg:loan_int_rate:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_DefRate]' derivation='User' name='[usr:Calc_DefRate:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_ExpLoss]' derivation='User' name='[usr:Calc_ExpLoss:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.credit03].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.credit03].[sum:loan_amnt:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.credit03].[avg:loan_int_rate:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.credit03].[usr:Calc_DefRate:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.credit03].[usr:Calc_ExpLoss:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <slices><column>[federated.credit03].[:Measure Names]</column></slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'><format attr='band-size' scope='rows' value='1' /></style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.credit03].[Multiple Values]' />
+            </encodings>
+            <style><style-rule element='mark'><format attr='mark-labels-show' value='true' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[federated.credit03].[none:loan_grade:nk]</rows>
+        <cols>[federated.credit03].[:Measure Names]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Credit Risk Committee Dashboard'>
+      <style />
+      <size maxheight='820' maxwidth='1260' minheight='820' minwidth='1260' />
+      <zones>
+        <zone h='100000' id='100' type='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='101' type='layout-flow' param='vert' w='98000' x='1000' y='1000'>
+            <zone forceUpdate='true' h='8000' id='1' type='text' w='97600' x='1200' y='1500'>
+              <formatted-text><run bold='true' fontcolor='#0F2942' fontsize='15'>Fintech Credit Risk &amp; Pricing Gap — Committee Dashboard</run></formatted-text>
+              <zone-style><format attr='margin' value='2' /><format attr='padding' value='6' /><format attr='background-color' value='#E6F4F1' /></zone-style>
+            </zone>
+            <zone forceUpdate='true' h='5500' id='2' type='text' w='97600' x='1200' y='9500'>
+              <formatted-text><run fontcolor='#334155' fontsize='10'>32,574 loans ($312.3M) | Baseline Default: 21.8% | Grades D–G default 59–98% | GB Optimal Cutoff (PD &lt;= 0.07) swings profit +$17.5M.</run></formatted-text>
+              <zone-style><format attr='margin' value='2' /><format attr='padding' value='4' /><format attr='background-color' value='#F8FAFC' /></zone-style>
+            </zone>
+            <zone h='40000' id='3' name='Default Rate by Grade' w='48000' x='1200' y='16000'><zone-style><format attr='margin' value='4' /></zone-style></zone>
+            <zone h='40000' id='4' name='DTI Risk Cliff' w='48600' x='50200' y='16000'><zone-style><format attr='margin' value='4' /></zone-style></zone>
+            <zone h='41000' id='5' name='Grade Exposure Summary' w='97600' x='1200' y='57000'><zone-style><format attr='margin' value='4' /></zone-style></zone>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name='Default Rate by Grade'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='DTI Risk Cliff'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='Grade Exposure Summary'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='dashboard' maximized='true' name='Credit Risk Committee Dashboard'>
+      <viewpoints>
+        <viewpoint name='Default Rate by Grade' />
+        <viewpoint name='DTI Risk Cliff' />
+        <viewpoint name='Grade Exposure Summary' />
+      </viewpoints>
+      <active id='-1' />
+    </window>
+  </windows>
+</workbook>

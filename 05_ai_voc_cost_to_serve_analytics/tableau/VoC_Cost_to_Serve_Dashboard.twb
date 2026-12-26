@@ -1,0 +1,197 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2026.3.0 (20263.26.1214.1327)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource caption='VoC Themes &amp; Cost-to-Serve ROI' inline='true' name='federated.voc05' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='roi_prioritized_roadmap.csv' name='textscan.voc05'>
+            <connection class='textscan' directory='Data' filename='roi_prioritized_roadmap.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.voc05' name='roi_prioritized_roadmap.csv' table='[roi_prioritized_roadmap.csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=',' />
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>issue_theme</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[issue_theme]</local-name>
+            <parent-name>[roi_prioritized_roadmap.csv]</parent-name>
+            <remote-alias>issue_theme</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>complaint_volume</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[complaint_volume]</local-name>
+            <parent-name>[roi_prioritized_roadmap.csv]</parent-name>
+            <remote-alias>complaint_volume</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>est_total_dollars_at_risk</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[est_total_dollars_at_risk]</local-name>
+            <parent-name>[roi_prioritized_roadmap.csv]</parent-name>
+            <remote-alias>est_total_dollars_at_risk</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>est_annualized_savings_usd</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[est_annualized_savings_usd]</local-name>
+            <parent-name>[roi_prioritized_roadmap.csv]</parent-name>
+            <remote-alias>est_annualized_savings_usd</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>est_deflection_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[est_deflection_pct]</local-name>
+            <parent-name>[roi_prioritized_roadmap.csv]</parent-name>
+            <remote-alias>est_deflection_pct</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption='Cost per Incident ($)' datatype='real' default-format='c&quot;$&quot;#,##0' name='[Calc_CostPerComplaint]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([est_total_dollars_at_risk]) / SUM([complaint_volume])' />
+      </column>
+      <column datatype='string' name='[issue_theme]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[complaint_volume]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0' name='[est_total_dollars_at_risk]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0' name='[est_annualized_savings_usd]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='p0%' name='[est_deflection_pct]' role='measure' type='quantitative' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Dollars at Risk by Theme'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontcolor='#0F2942' fontsize='12'>Modeled Dollars at Risk ($) by Root-Cause Theme</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='VoC Themes &amp; Cost-to-Serve ROI' name='federated.voc05' /></datasources>
+          <datasource-dependencies datasource='federated.voc05'>
+            <column caption='Cost per Incident ($)' datatype='real' default-format='c&quot;$&quot;#,##0' name='[Calc_CostPerComplaint]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([est_total_dollars_at_risk]) / SUM([complaint_volume])' />
+            </column>
+            <column datatype='string' name='[issue_theme]' role='dimension' type='nominal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0' name='[est_total_dollars_at_risk]' role='measure' type='quantitative' />
+            <column-instance column='[issue_theme]' derivation='None' name='[none:issue_theme:nk]' pivot='key' type='nominal' />
+            <column-instance column='[est_total_dollars_at_risk]' derivation='Sum' name='[sum:est_total_dollars_at_risk:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_CostPerComplaint]' derivation='User' name='[usr:Calc_CostPerComplaint:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'><format attr='band-size' scope='rows' value='1' /></style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.voc05].[usr:Calc_CostPerComplaint:qk]' />
+              <text column='[federated.voc05].[sum:est_total_dollars_at_risk:qk]' />
+            </encodings>
+            <style><style-rule element='mark'><format attr='mark-labels-show' value='true' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[federated.voc05].[none:issue_theme:nk]</rows>
+        <cols>[federated.voc05].[sum:est_total_dollars_at_risk:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Addressable Savings ROI'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontcolor='#0F2942' fontsize='12'>CX Automation Roadmap — Addressable Savings ($)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='VoC Themes &amp; Cost-to-Serve ROI' name='federated.voc05' /></datasources>
+          <datasource-dependencies datasource='federated.voc05'>
+            <column datatype='string' name='[issue_theme]' role='dimension' type='nominal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0' name='[est_annualized_savings_usd]' role='measure' type='quantitative' />
+            <column-instance column='[issue_theme]' derivation='None' name='[none:issue_theme:nk]' pivot='key' type='nominal' />
+            <column-instance column='[est_annualized_savings_usd]' derivation='Sum' name='[sum:est_annualized_savings_usd:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'><format attr='band-size' scope='rows' value='1' /></style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            <encodings>
+              <text column='[federated.voc05].[sum:est_annualized_savings_usd:qk]' />
+            </encodings>
+            <style><style-rule element='mark'><format attr='mark-labels-show' value='true' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[federated.voc05].[none:issue_theme:nk]</rows>
+        <cols>[federated.voc05].[sum:est_annualized_savings_usd:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='VoC Cost-to-Serve Dashboard'>
+      <style />
+      <size maxheight='820' maxwidth='1260' minheight='820' minwidth='1260' />
+      <zones>
+        <zone h='100000' id='100' type='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='101' type='layout-flow' param='vert' w='98000' x='1000' y='1000'>
+            <zone forceUpdate='true' h='8000' id='1' type='text' w='97600' x='1200' y='1500'>
+              <formatted-text><run bold='true' fontcolor='#0F2942' fontsize='15'>AI Voice-of-Customer &amp; Cost-to-Serve — Executive Dashboard</run></formatted-text>
+              <zone-style><format attr='margin' value='2' /><format attr='padding' value='6' /><format attr='background-color' value='#E6F4F1' /></zone-style>
+            </zone>
+            <zone forceUpdate='true' h='5500' id='2' type='text' w='97600' x='1200' y='9500'>
+              <formatted-text><run fontcolor='#334155' fontsize='10'>14,640 airline tweets | $933.5K modeled incident risk | $298.6K addressable savings | NLP: 78.5% sentiment / 72.4% theme acc.</run></formatted-text>
+              <zone-style><format attr='margin' value='2' /><format attr='padding' value='4' /><format attr='background-color' value='#F8FAFC' /></zone-style>
+            </zone>
+            <zone h='40000' id='3' name='Dollars at Risk by Theme' w='97600' x='1200' y='16000'><zone-style><format attr='margin' value='4' /></zone-style></zone>
+            <zone h='41000' id='4' name='Addressable Savings ROI' w='97600' x='1200' y='57000'><zone-style><format attr='margin' value='4' /></zone-style></zone>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name='Dollars at Risk by Theme'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='Addressable Savings ROI'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='dashboard' maximized='true' name='VoC Cost-to-Serve Dashboard'>
+      <viewpoints>
+        <viewpoint name='Dollars at Risk by Theme' />
+        <viewpoint name='Addressable Savings ROI' />
+      </viewpoints>
+      <active id='-1' />
+    </window>
+  </windows>
+</workbook>

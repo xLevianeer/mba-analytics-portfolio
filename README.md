@@ -24,7 +24,8 @@ Unlike toy Kaggle notebooks, every project is built around a **concrete business
 - **SQL & Data Modeling:** SQLite, Star Schemas, CTEs, Window Functions (`LAG`, `RANK`, `NTILE`, `SUM OVER`), Data Quality Audits
 - **Python & Analytics:** `pandas`, `numpy`, `scipy` (SLSQP optimization, power analysis, Monte Carlo, chi-square/z-tests), `scikit-learn` (CV pipelines, calibration, permutation importance, TF-IDF NLP)
 - **Financial & Operational Modeling:** Live formula-driven Excel workbooks (`openpyxl`), 3-year SaaS unit economics, Base/Bull/Bear scenarios, 2-way sensitivity tables, EOQ & safety stock
-- **Executive Communication:** McKinsey/Amazon-style decision memos, Credit Committee briefs, As-Is/To-Be Mermaid process maps, BRDs, publication-grade Matplotlib/Seaborn visuals, interactive HTML dashboards
+- **BI & Visualization (Tableau + Power BI):** Real packaged **Tableau `.twbx` / `.twb` workbooks** (compatible with Tableau Public 2026.3, complete with calculated fields/LODs, worksheets & executive dashboards) + **Power BI developer packs** (`measures.dax`, `power_query.m`, star-schema build guides & clean CSVs) + offline interactive HTML dashboards
+- **Executive Communication:** McKinsey/Amazon-style decision memos, Credit Committee briefs, As-Is/To-Be Mermaid process maps, BRDs, publication-grade Matplotlib/Seaborn visuals
 
 ## Data Transparency & Reproducibility
 All 5 projects run on **real public benchmark datasets** (`IBM Telco Customer Churn`, `SampleSuperstore 5-Table`, `Credit Risk Dataset`, `Udacity E-Commerce A/B Test`, `Advertising Spend`, `Twitter US Airline Sentiment`). Every financial assumption (GM%, LGD, cost of funds, carrying cost, unit complaint cost) is explicitly labeled and editable inside each project's Excel workbook.

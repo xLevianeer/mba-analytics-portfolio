@@ -1,0 +1,336 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2026.3.0 (20263.26.1214.1327)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource caption='Retail Star Schema (Flat Extract)' inline='true' name='federated.retail02' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='tableau_retail_flat.csv' name='textscan.retail02'>
+            <connection class='textscan' directory='Data' filename='tableau_retail_flat.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.retail02' name='tableau_retail_flat.csv' table='[tableau_retail_flat.csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=',' />
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>Order ID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Order ID]</local-name>
+            <parent-name>[tableau_retail_flat.csv]</parent-name>
+            <remote-alias>Order ID</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Order Date</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Order Date]</local-name>
+            <parent-name>[tableau_retail_flat.csv]</parent-name>
+            <remote-alias>Order Date</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Category</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Category]</local-name>
+            <parent-name>[tableau_retail_flat.csv]</parent-name>
+            <remote-alias>Category</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Sub-Category</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Sub-Category]</local-name>
+            <parent-name>[tableau_retail_flat.csv]</parent-name>
+            <remote-alias>Sub-Category</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Region]</local-name>
+            <parent-name>[tableau_retail_flat.csv]</parent-name>
+            <remote-alias>Region</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Segment</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Segment]</local-name>
+            <parent-name>[tableau_retail_flat.csv]</parent-name>
+            <remote-alias>Segment</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Returned</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Returned]</local-name>
+            <parent-name>[tableau_retail_flat.csv]</parent-name>
+            <remote-alias>Returned</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Sales</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Sales]</local-name>
+            <parent-name>[tableau_retail_flat.csv]</parent-name>
+            <remote-alias>Sales</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Profit</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Profit]</local-name>
+            <parent-name>[tableau_retail_flat.csv]</parent-name>
+            <remote-alias>Profit</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Quantity</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Quantity]</local-name>
+            <parent-name>[tableau_retail_flat.csv]</parent-name>
+            <remote-alias>Quantity</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Discount</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[Discount]</local-name>
+            <parent-name>[tableau_retail_flat.csv]</parent-name>
+            <remote-alias>Discount</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption='Gross Margin %' datatype='real' default-format='p0.0%' name='[Calc_GM]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Profit]) / SUM([Sales])' />
+      </column>
+      <column caption='Discount Band' datatype='string' name='[Calc_DiscBand]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Discount] = 0 THEN &quot;1. No Discount&quot; ELSEIF [Discount] &lt;= 0.1 THEN &quot;2. 1-10%&quot; ELSEIF [Discount] &lt;= 0.2 THEN &quot;3. 11-20%&quot; ELSEIF [Discount] &lt;= 0.3 THEN &quot;4. 21-30%&quot; ELSEIF [Discount] &lt;= 0.4 THEN &quot;5. 31-40%&quot; ELSE &quot;6. Over 40%&quot; END' />
+      </column>
+      <column caption='Customer Lifetime Sales (LOD)' datatype='real' default-format='c&quot;$&quot;#,##0' name='[Calc_CustLTV]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{ FIXED [Region], [Segment] : SUM([Sales]) }' />
+      </column>
+      <column datatype='string' name='[Order ID]' role='dimension' type='nominal' />
+      <column datatype='date' name='[Order Date]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[Category]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Sub-Category]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Segment]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Returned]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0' name='[Sales]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0' name='[Profit]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[Quantity]' role='measure' type='quantitative' />
+      <column datatype='real' default-format='p0.0%' name='[Discount]' role='measure' type='quantitative' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Discount Margin Cliff'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontcolor='#0F2942' fontsize='12'>Gross Margin % by Discount Band (&gt;20% Turns Negative)</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail Star Schema (Flat Extract)' name='federated.retail02' /></datasources>
+          <datasource-dependencies datasource='federated.retail02'>
+            <column caption='Gross Margin %' datatype='real' default-format='p0.0%' name='[Calc_GM]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Profit]) / SUM([Sales])' />
+            </column>
+            <column caption='Discount Band' datatype='string' name='[Calc_DiscBand]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Discount] = 0 THEN &quot;1. No Discount&quot; ELSEIF [Discount] &lt;= 0.1 THEN &quot;2. 1-10%&quot; ELSEIF [Discount] &lt;= 0.2 THEN &quot;3. 11-20%&quot; ELSEIF [Discount] &lt;= 0.3 THEN &quot;4. 21-30%&quot; ELSEIF [Discount] &lt;= 0.4 THEN &quot;5. 31-40%&quot; ELSE &quot;6. Over 40%&quot; END' />
+            </column>
+            <column-instance column='[Calc_DiscBand]' derivation='None' name='[none:Calc_DiscBand:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_GM]' derivation='User' name='[usr:Calc_GM:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'><format attr='band-size' scope='rows' value='1' /></style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.retail02].[usr:Calc_GM:qk]' />
+              <text column='[federated.retail02].[usr:Calc_GM:qk]' />
+            </encodings>
+            <style><style-rule element='mark'><format attr='mark-labels-show' value='true' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[federated.retail02].[usr:Calc_GM:qk]</rows>
+        <cols>[federated.retail02].[none:Calc_DiscBand:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Sub-Category Profit'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontcolor='#0F2942' fontsize='12'>Total Profit ($) by Category &amp; Sub-Category</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail Star Schema (Flat Extract)' name='federated.retail02' /></datasources>
+          <datasource-dependencies datasource='federated.retail02'>
+            <column caption='Gross Margin %' datatype='real' default-format='p0.0%' name='[Calc_GM]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Profit]) / SUM([Sales])' />
+            </column>
+            <column datatype='string' name='[Category]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Sub-Category]' role='dimension' type='nominal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0' name='[Profit]' role='measure' type='quantitative' />
+            <column-instance column='[Category]' derivation='None' name='[none:Category:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Sub-Category]' derivation='None' name='[none:Sub-Category:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Profit]' derivation='Sum' name='[sum:Profit:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_GM]' derivation='User' name='[usr:Calc_GM:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'><format attr='band-size' scope='rows' value='1' /></style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.retail02].[sum:Profit:qk]' />
+              <text column='[federated.retail02].[sum:Profit:qk]' />
+            </encodings>
+            <style><style-rule element='mark'><format attr='mark-labels-show' value='true' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>([federated.retail02].[none:Category:nk] / [federated.retail02].[none:Sub-Category:nk])</rows>
+        <cols>[federated.retail02].[sum:Profit:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Regional Scorecard'>
+      <layout-options>
+        <title><formatted-text><run bold='true' fontcolor='#0F2942' fontsize='12'>Regional Sales, Profit &amp; Gross Margin %</run></formatted-text></title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail Star Schema (Flat Extract)' name='federated.retail02' /></datasources>
+          <datasource-dependencies datasource='federated.retail02'>
+            <column caption='Gross Margin %' datatype='real' default-format='p0.0%' name='[Calc_GM]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Profit]) / SUM([Sales])' />
+            </column>
+            <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0' name='[Sales]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0' name='[Profit]' role='measure' type='quantitative' />
+            <column-instance column='[Region]' derivation='None' name='[none:Region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Profit]' derivation='Sum' name='[sum:Profit:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_GM]' derivation='User' name='[usr:Calc_GM:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.retail02].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.retail02].[sum:Sales:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.retail02].[sum:Profit:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.retail02].[usr:Calc_GM:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <slices><column>[federated.retail02].[:Measure Names]</column></slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'><format attr='band-size' scope='rows' value='1' /></style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view><breakdown value='auto' /></view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.retail02].[Multiple Values]' />
+            </encodings>
+            <style><style-rule element='mark'><format attr='mark-labels-show' value='true' /></style-rule></style>
+          </pane>
+        </panes>
+        <rows>[federated.retail02].[none:Region:nk]</rows>
+        <cols>[federated.retail02].[:Measure Names]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Executive Margin Dashboard'>
+      <style />
+      <size maxheight='820' maxwidth='1260' minheight='820' minwidth='1260' />
+      <zones>
+        <zone h='100000' id='100' type='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='101' type='layout-flow' param='vert' w='98000' x='1000' y='1000'>
+            <zone forceUpdate='true' h='8000' id='1' type='text' w='97600' x='1200' y='1500'>
+              <formatted-text><run bold='true' fontcolor='#0F2942' fontsize='15'>Retail Margin Bridge &amp; Pricing Discipline — Executive Dashboard</run></formatted-text>
+              <zone-style><format attr='margin' value='2' /><format attr='padding' value='6' /><format attr='background-color' value='#E6F4F1' /></zone-style>
+            </zone>
+            <zone forceUpdate='true' h='5500' id='2' type='text' w='97600' x='1200' y='9500'>
+              <formatted-text><run fontcolor='#334155' fontsize='10'>$1.10M Sales | 12.1% Margin | Discounts &gt;40% yield -85% margin (-$51.5K) | Capping at 20% lifts modeled profit by +$93.9K.</run></formatted-text>
+              <zone-style><format attr='margin' value='2' /><format attr='padding' value='4' /><format attr='background-color' value='#F8FAFC' /></zone-style>
+            </zone>
+            <zone h='40000' id='3' name='Discount Margin Cliff' w='48000' x='1200' y='16000'><zone-style><format attr='margin' value='4' /></zone-style></zone>
+            <zone h='40000' id='4' name='Sub-Category Profit' w='48600' x='50200' y='16000'><zone-style><format attr='margin' value='4' /></zone-style></zone>
+            <zone h='41000' id='5' name='Regional Scorecard' w='97600' x='1200' y='57000'><zone-style><format attr='margin' value='4' /></zone-style></zone>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name='Discount Margin Cliff'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='Sub-Category Profit'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='Regional Scorecard'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='dashboard' maximized='true' name='Executive Margin Dashboard'>
+      <viewpoints>
+        <viewpoint name='Discount Margin Cliff' />
+        <viewpoint name='Sub-Category Profit' />
+        <viewpoint name='Regional Scorecard' />
+      </viewpoints>
+      <active id='-1' />
+    </window>
+  </windows>
+</workbook>

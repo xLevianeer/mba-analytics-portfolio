@@ -1,0 +1,6 @@
+// Project 05 — AI VoC & Cost-to-Serve DAX Measures
+Total Complaints = SUM(roi_prioritized_roadmap[complaint_volume])
+Total Dollars at Risk = SUM(roi_prioritized_roadmap[est_total_dollars_at_risk])
+Addressable Savings = SUM(roi_prioritized_roadmap[est_annualized_savings_usd])
+Weighted Cost per Complaint = DIVIDE([Total Dollars at Risk], [Total Complaints], 0)
+Avg Airline Negative Rate % = AVERAGE(sql_01_airline_benchmark[negative_rate_pct]) / 100

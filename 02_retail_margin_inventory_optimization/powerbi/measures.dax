@@ -1,0 +1,10 @@
+// Project 02 — Retail Margin Bridge & Inventory DAX Measures
+Total Sales = SUM(tableau_retail_flat[Sales])
+Total Profit = SUM(tableau_retail_flat[Profit])
+Gross Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+Units Sold = SUM(tableau_retail_flat[Quantity])
+Avg Discount % = AVERAGE(tableau_retail_flat[Discount])
+Returned Orders = CALCULATE(DISTINCTCOUNT(tableau_retail_flat[Order ID]), tableau_retail_flat[Returned] = "Yes")
+Order Return Rate % = DIVIDE([Returned Orders], DISTINCTCOUNT(tableau_retail_flat[Order ID]), 0)
+Loss on Red Lines = CALCULATE(SUM(tableau_retail_flat[Profit]), tableau_retail_flat[Profit] < 0)
+Unprofitable Lines % = DIVIDE(CALCULATE(COUNTROWS(tableau_retail_flat), tableau_retail_flat[Profit] < 0), COUNTROWS(tableau_retail_flat), 0)

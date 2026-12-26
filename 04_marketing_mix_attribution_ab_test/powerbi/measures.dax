@@ -1,0 +1,7 @@
+// Project 04 — Marketing Mix & A/B Test DAX Measures
+Control Avg CVR % = AVERAGE(sql_03_ab_daily[control_cvr_pct])
+Treatment Avg CVR % = AVERAGE(sql_03_ab_daily[treatment_cvr_pct])
+Observed Lift (pp) = [Treatment Avg CVR %] - [Control Avg CVR %]
+Current Total Media Spend ($K) = SUM(mmm_channel_optimization[current_spend_k])
+Optimal Total Media Spend ($K) = SUM(mmm_channel_optimization[optimal_spend_k])
+Radio Marginal ROI = CALCULATE(AVERAGE(mmm_channel_optimization[marginal_roi_at_curr_x]), mmm_channel_optimization[channel] = "Radio")

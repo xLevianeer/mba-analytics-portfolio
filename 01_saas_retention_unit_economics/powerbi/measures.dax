@@ -1,0 +1,33 @@
+// ============================================================
+// Project 01 — SaaS Retention & Unit Economics DAX Measures
+// Table: tableau_telco_clean
+// ============================================================
+
+Total Accounts = COUNTROWS(tableau_telco_clean)
+
+Active Accounts = CALCULATE([Total Accounts], tableau_telco_clean[Churn] = "No")
+
+Churned Accounts = CALCULATE([Total Accounts], tableau_telco_clean[Churn] = "Yes")
+
+Logo Churn Rate % = DIVIDE([Churned Accounts], [Total Accounts], 0)
+
+Total MRR Exposure = SUM(tableau_telco_clean[MonthlyCharges])
+
+Active MRR = CALCULATE([Total MRR Exposure], tableau_telco_clean[Churn] = "No")
+
+Active ARR = [Active MRR] * 12
+
+Churned MRR = CALCULATE([Total MRR Exposure], tableau_telco_clean[Churn] = "Yes")
+
+Revenue Churn % = DIVIDE([Churned MRR], [Total MRR Exposure], 0)
+
+Avg Active ARPU = CALCULATE(AVERAGE(tableau_telco_clean[MonthlyCharges]), tableau_telco_clean[Churn] = "No")
+
+MTM Share of Churned MRR % =
+    DIVIDE(
+        CALCULATE([Churned MRR], tableau_telco_clean[Contract] = "Month-to-month"),
+        [Churned MRR],
+        0
+    )
+
+Indicative LTV (75% GM) = DIVIDE([Avg Active ARPU] * 0.75, [Logo Churn Rate %], 0)
